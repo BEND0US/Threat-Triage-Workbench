@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-TblFHw6FnmdoppKIwjnsazXIp7bYfoaqS8iHgrOpD9c='; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Case report: Synthetic invoice email</title>
+<style>:root{color-scheme:light dark;--bg:#fff;--fg:#1c2430;--dim:#5b6675;--line:#d9dee5;--soft:#f4f6f8;--high:#b3261e;--medium:#8a5a00;--low:#1f5f99;--info:#5b6675}
+@media (prefers-color-scheme:dark){:root{--bg:#14181d;--fg:#e4e8ed;--dim:#9aa5b1;--line:#313a45;--soft:#1c2229;--high:#ff8a80;--medium:#f0b95a;--low:#7fb8ee;--info:#9aa5b1}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:32px 20px 64px}
+h1{font-size:24px;margin:0}
+h2{font-size:18px;margin:40px 0 12px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+h3{font-size:15px;margin:22px 0 8px}
+p{margin:8px 0}
+.dim{color:var(--dim)}
+code,td.mono,dd.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px}
+dl{display:grid;grid-template-columns:minmax(110px,max-content) 1fr;gap:4px 20px;margin:8px 0}
+dt{color:var(--dim)}
+dd{margin:0;overflow-wrap:anywhere;min-width:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;color:var(--dim);font-weight:600;white-space:nowrap}
+th,td{padding:6px 16px 6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td{overflow-wrap:anywhere}
+td.num{white-space:nowrap;font-variant-numeric:tabular-nums}
+.counts{display:flex;flex-wrap:wrap;gap:8px 28px;margin:14px 0;padding:0;list-style:none}
+.counts b{font-size:20px;margin-right:6px}
+.finding{margin:0 0 14px;padding:12px 16px;background:var(--soft);border-radius:6px;break-inside:avoid}
+.finding h3{margin:0 0 6px}
+.sev{font-weight:700;text-transform:uppercase;font-size:12px;margin-right:8px}
+.high{color:var(--high)}.medium{color:var(--medium)}.low{color:var(--low)}.info{color:var(--info)}
+.warn{padding:12px 16px;border:1px solid var(--medium);border-radius:6px;margin:16px 0}
+.warn ul{margin:6px 0 0;padding-left:20px}
+summary{cursor:pointer;margin:8px 0}
+@media print{main{max-width:none;padding:0}.scroll{overflow:visible}}
+</style>
+</head>
+<body><main>
+<h1>Case report</h1>
+<p class="dim">Synthetic invoice email</p>
+
+<h2>Executive Summary</h2>
+<p>Analyses in this case: 1 email, 1 file, 1 indicator lookup. Observations for review: 18.</p><p>Computed review priority: high.</p><p>ATT&amp;CK techniques: 1 confirmed by an analyst, 4 predicted and not confirmed, 1 rejected.</p><ul class="counts">
+<li class="high"><b>3</b>high</li><li class="medium"><b>9</b>medium</li><li class="low"><b>4</b>low</li><li class="info"><b>2</b>info</li>
+</ul>
+
+<p>Findings are observations for analyst review. No single finding, and no absence of findings, is a verdict on whether the sample is malicious.</p>
+
+<h2>Analysis Information</h2>
+<dl>
+<dt>Case ID</dt><dd class="mono">3e0f19bc-b80e-463a-9fa7-70426f42e56a</dd>
+<dt>Created</dt><dd>2026-12-19 14:20 UTC</dd>
+<dt>Report generated</dt><dd>2026-12-19 14:20 UTC</dd>
+<dt>Not performed</dt><dd>execution of samples, contact with the indicators themselves</dd>
+</dl>
+<h3>Email: suspicious_invoice.eml</h3>
+<dl><dt>Input</dt><dd>suspicious_invoice.eml</dd>
+<dt>Size</dt><dd>1533 bytes</dd>
+<dt>MD5</dt><dd class="mono">0bbd16677d79cdc249f024cdf92e270d</dd>
+<dt>SHA-1</dt><dd class="mono">0f302540688a04d3c87cbff16afeaf87683ecd3f</dd>
+<dt>SHA-256</dt><dd class="mono">5cd03c1f13b96235f3f24e70a9f168a2d2905cd4fb61a082faa5b93c68ae53de</dd>
+<dt>Analyzed</dt><dd>2026-12-19 14:20:57 UTC</dd>
+<dt>Analysis ID</dt><dd class="mono">d1016cc3-a6f4-48da-9fee-fde33d110055</dd>
+<dt>Tool version</dt><dd>1.0.0rc1</dd>
+</dl>
+<h3>File: synthetic.exe</h3>
+<dl><dt>Input</dt><dd>synthetic.exe</dd>
+<dt>Size</dt><dd>9728 bytes</dd>
+<dt>MD5</dt><dd class="mono">a3edf442f7cb260540f4f6276b2d387c</dd>
+<dt>SHA-1</dt><dd class="mono">a7520964ae9e3642c864141c819100a6cd969f8b</dd>
+<dt>SHA-256</dt><dd class="mono">28e0330dd4fce6610d8a1f1cc575e8ff26d685004fd0931fe85d3ae6eed200c2</dd>
+<dt>Analyzed</dt><dd>2026-12-19 14:20:57 UTC</dd>
+<dt>Analysis ID</dt><dd class="mono">1c3e99a7-a508-4d95-8041-cb647e26c30c</dd>
+<dt>Tool version</dt><dd>1.0.0rc1</dd>
+</dl>
+<h3>Indicator lookup: 2 indicators</h3>
+<dl><dt>Input</dt><dd>2 indicators</dd>
+
+<dt>Analyzed</dt><dd>2026-12-19 14:20:57 UTC</dd>
+<dt>Analysis ID</dt><dd class="mono">4742f111-222f-4f79-bc44-72ae9f754b8f</dd>
+<dt>Tool version</dt><dd>1.0.0rc1</dd>
+</dl>
+
+<h2>Identified Indicators</h2>
+<p class="dim">Observed in the analyses and shown defanged. Being listed does not imply malice.</p>
+<h3>Seen in more than one analysis</h3>
+<ul><li>domain: <code>collector[.]test</code> in 2 analyses</li></ul>
+<div class="scroll"><table><thead><tr><th scope="col">Type</th><th scope="col">Value</th><th scope="col">Seen in</th></tr></thead><tbody>
+<tr><td>domain</td><td class="mono">bank[.]example</td><td>suspicious_invoice.eml: From</td></tr>
+<tr><td>domain</td><td class="mono">collector[.]test</td><td>suspicious_invoice.eml: Reply-To, 2 indicators: analyst input</td></tr>
+<tr><td>domain</td><td class="mono">mailer[.]test</td><td>suspicious_invoice.eml: Return-Path</td></tr>
+<tr><td>ip</td><td class="mono">203[.]0[.]113[.]45</td><td>suspicious_invoice.eml: Received hop 2</td></tr>
+<tr><td>url</td><td class="mono">hxxp://198[.]51[.]100[.]7/invoice</td><td>suspicious_invoice.eml: body part 1.1.1</td></tr>
+<tr><td>ip</td><td class="mono">198[.]51[.]100[.]7</td><td>suspicious_invoice.eml: URL host</td></tr>
+<tr><td>url</td><td class="mono">hxxps://login[.]collector[.]test/session</td><td>suspicious_invoice.eml: body part 1.1.2</td></tr>
+<tr><td>domain</td><td class="mono">login[.]collector[.]test</td><td>suspicious_invoice.eml: URL host</td></tr>
+<tr><td>url</td><td class="mono">hxxps://track[.]mailer[.]test/open.gif</td><td>suspicious_invoice.eml: body part 1.1.2</td></tr>
+<tr><td>domain</td><td class="mono">track[.]mailer[.]test</td><td>suspicious_invoice.eml: URL host</td></tr>
+<tr><td>url</td><td class="mono">hxxps://login[.]collector[.]test/submit</td><td>suspicious_invoice.eml: body part 1.1.2</td></tr>
+<tr><td>file_hash</td><td class="mono">a751d68f58456481b6e8b9389324d182232fe2dfea2ceb0042b22948f0f6bb34</td><td>suspicious_invoice.eml: attachment part 1.2</td></tr>
+<tr><td>file_hash</td><td class="mono">28e0330dd4fce6610d8a1f1cc575e8ff26d685004fd0931fe85d3ae6eed200c2</td><td>synthetic.exe: analysed file</td></tr>
+<tr><td>ip</td><td class="mono">198[.]51[.]100[.]23</td><td>2 indicators: analyst input</td></tr>
+</tbody></table></div>
+
+
+<h2>File Analysis Findings</h2>
+<h3>synthetic.exe</h3>
+<section class="finding">
+<h3><span class="sev medium">medium</span>High entropy code section</h3>
+<dl>
+<dt>Why</dt><dd>Near-random section content suggests that the program is packed or carries compressed or encrypted data, which hides it from static analysis.</dd>
+<dt>Evidence</dt><dd>section .text: <code>entropy 7.82</code></dd>
+<dt>Caveat</dt><dd>Commercial protectors, installers and embedded images cause this too.</dd>
+<dt>Confidence</dt><dd>medium <span class="dim">(FIL-PE-001)</span></dd>
+</dl>
+</section>
+<section class="finding">
+<h3><span class="sev medium">medium</span>Section is both writable and executable</h3>
+<dl>
+<dt>Why</dt><dd>Code that can modify itself is typical of packers; compilers normally keep these permissions apart.</dd>
+<dt>Evidence</dt><dd>section: <code>.text</code></dd>
+<dt>Caveat</dt><dd>Some legitimate protectors and old toolchains do this.</dd>
+<dt>Confidence</dt><dd>medium <span class="dim">(FIL-PE-002)</span></dd>
+</dl>
+</section>
+<section class="finding">
+<h3><span class="sev medium">medium</span>Imports functions that can alter other processes</h3>
+<dl>
+<dt>Why</dt><dd>Together these functions allow writing to or starting code in another process.</dd>
+<dt>Evidence</dt><dd>imports: <code>CreateRemoteThread, WriteProcessMemory</code></dd>
+<dt>Caveat</dt><dd>Debuggers, security and accessibility software need them. An import does not show that the function is called.</dd>
+<dt>Confidence</dt><dd>low <span class="dim">(FIL-PE-004)</span></dd>
+</dl>
+</section>
+<section class="finding">
+<h3><span class="sev info">info</span>No embedded Authenticode signature</h3>
+<dl>
+<dt>Why</dt><dd>The file does not name a publisher.</dd>
+<dt>Caveat</dt><dd>Much legitimate software is unsigned, and Windows components may be signed through separate catalogue files.</dd>
+<dt>Confidence</dt><dd>high <span class="dim">(FIL-PE-007)</span></dd>
+</dl>
+</section>
+<dl>
+<dt>Content type</dt><dd>Windows PE executable</dd>
+<dt>Extension</dt><dd>exe</dd>
+<dt>First bytes</dt><dd class="mono">4d5a0000000000000000000000000000</dd>
+<dt>Entropy</dt><dd>7.40 of 8 bits per byte</dd>
+
+</dl>
+<h3>PE metadata</h3>
+<dl>
+<dt>Format</dt><dd>PE32, IMAGE_FILE_MACHINE_I386, EXE, IMAGE_SUBSYSTEM_WINDOWS_CUI</dd>
+<dt>Compile time</dt><dd>2020-09-13 12:26:40 UTC <span class="dim">(can be forged)</span></dd>
+<dt>Entry point</dt><dd class="mono">0x1000 in .text</dd>
+<dt>Imphash</dt><dd class="mono">25f3b0b451b6dd62fc64a7a1a047c773</dd>
+<dt>Signature</dt><dd>none embedded</dd>
+<dt>Overlay</dt><dd>0 bytes</dd>
+
+</dl>
+<h3>Sections</h3>
+<div class="scroll"><table><thead><tr><th scope="col">Name</th><th scope="col">Address</th><th scope="col">Virtual size</th><th scope="col">Raw size</th><th scope="col">Entropy</th><th scope="col">Access</th></tr></thead><tbody>
+<tr><td class="mono">.text</td><td class="num">0x1000</td><td class="num">8704</td><td class="num">8704</td><td class="num">7.82</td><td>write execute</td></tr>
+<tr><td class="mono">.idata</td><td class="num">0x4000</td><td class="num">512</td><td class="num">512</td><td class="num">1.08</td><td>write </td></tr>
+</tbody></table></div>
+<h3>Imports (1 libraries)</h3>
+<details><summary><code>KERNEL32.dll</code> (2)</summary><p><code>CreateRemoteThread, WriteProcessMemory</code></p></details>
+
+<h3>Strings</h3>
+<p>22 ASCII and 0 UTF-16LE strings of at least 6 characters.</p>
+<details><summary>First 22</summary>
+<div class="scroll"><table><thead><tr><th scope="col">Offset</th><th scope="col">Encoding</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><td class="num">0x160</td><td>ascii</td><td class="mono">.idata</td></tr>
+<tr><td class="num">0x647</td><td>ascii</td><td class="mono">cKzSgt</td></tr>
+<tr><td class="num">0x794</td><td>ascii</td><td class="mono">@&#34;Pa! </td></tr>
+<tr><td class="num">0x917</td><td>ascii</td><td class="mono">ZAlS&lt;^9</td></tr>
+<tr><td class="num">0xaeb</td><td>ascii</td><td class="mono">)s|5*d</td></tr>
+<tr><td class="num">0xb6c</td><td>ascii</td><td class="mono">?{WG\N</td></tr>
+<tr><td class="num">0xcca</td><td>ascii</td><td class="mono"> &#34;K_/U u`</td></tr>
+<tr><td class="num">0xde6</td><td>ascii</td><td class="mono">ut#3:UB</td></tr>
+<tr><td class="num">0xe91</td><td>ascii</td><td class="mono">\+uF4-</td></tr>
+<tr><td class="num">0xf74</td><td>ascii</td><td class="mono">YbKLbe</td></tr>
+<tr><td class="num">0x1125</td><td>ascii</td><td class="mono">.o}5c6</td></tr>
+<tr><td class="num">0x11a9</td><td>ascii</td><td class="mono">jyX[/G4</td></tr>
+<tr><td class="num">0x1652</td><td>ascii</td><td class="mono">5)+t?3</td></tr>
+<tr><td class="num">0x1668</td><td>ascii</td><td class="mono">H&lt;^kvkx\u0009</td></tr>
+<tr><td class="num">0x1730</td><td>ascii</td><td class="mono">AmKF!8R[</td></tr>
+<tr><td class="num">0x1ba1</td><td>ascii</td><td class="mono">]m&gt;iz!o</td></tr>
+<tr><td class="num">0x1cac</td><td>ascii</td><td class="mono">AA~Eh&#39;</td></tr>
+<tr><td class="num">0x2140</td><td>ascii</td><td class="mono">?bpai)g</td></tr>
+<tr><td class="num">0x2201</td><td>ascii</td><td class="mono">TTW-SYNTHETIC-SAMPLE</td></tr>
+<tr><td class="num">0x2442</td><td>ascii</td><td class="mono">CreateRemoteThread</td></tr>
+<tr><td class="num">0x2457</td><td>ascii</td><td class="mono">WriteProcessMemory</td></tr>
+<tr><td class="num">0x246a</td><td>ascii</td><td class="mono">KERNEL32.dll</td></tr>
+</tbody></table></div></details>
+
+<h2>Email Analysis Findings</h2>
+<h3>suspicious_invoice.eml</h3>
+<section class="finding">
+<h3><span class="sev high">high</span>DMARC result: fail</h3>
+<dl>
+<dt>Why</dt><dd>DMARC checks whether SPF or DKIM passed for the visible From domain. Reported outcome: check failed.</dd>
+<dt>Evidence</dt><dd>Authentication-Results: <code>dmarc=fail (bank.example)</code></dd>
+<dt>Caveat</dt><dd>Forwarding and mailing lists can break SPF and DKIM. The header&#39;s origin was not verified; pass --trusted-authserv-id to confirm it.</dd>
+<dt>Confidence</dt><dd>medium <span class="dim">(EML-DMARC-001)</span></dd>
+</dl>
+</section>
+<section class="finding">
+<h3><span class="sev high">high</span>Link text shows a different domain than its target (1)</h3>
+<dl>
+<dt>Why</dt><dd>The reader sees one domain but the link leads to another.</dd>
+<dt>Evidence</dt><dd>part 1.1.2, a[href]: <code>text: hxxps://www.bank.example/login -&gt; link: hxxps://login.collector.test/session</code></dd>
+<dt>Caveat</dt><dd>Click-tracking and link-protection services rewrite links in the same way.</dd>
+<dt>Confidence</dt><dd>medium <span class="dim">(EML-URL-001)</span></dd>
+</dl>
+</section>
+<section class="finding">
+<h3><span class="sev high">high</span>Attachment hides an executable type behind a double extension</h3>
+<dl>
+<dt>Why</dt><dd>The name ends in .pdf.exe. Systems that hide known extensions would show it as a .pdf file.</dd>
+<dt>Evidence</dt><dd>attachment, part 1.2: <code>invoice.pdf.exe</code></dd>
+<dt>Evidence</dt><dd>SHA-256: <code>a751d68f58456481b6e8b9389324d182232fe2dfea2ceb0042b22948f0f6bb34</code></dd>
+
+<dt>Confidence</dt><dd>high <span class="dim">(EML-ATT-002)</span></dd>
+</dl>
+</section>
+<section class="finding">
+<h3><span class="sev medium">medium</span>Reply-To domain differs from From domain</h3>
+<dl>
+<dt>Why</dt><dd>Replies would go to collector.test, not to the apparent sender bank.example. This redirects conversations in fraud attempts.</dd>
+<dt>Evidence</dt><dd>From: <code>notice@bank.example</code></dd>
+<dt>Evidence</dt><dd>Reply-To: <code>accounts@collector.test</code></dd>
+<dt>Caveat</dt><dd>Newsletters, help desks and mailing lists do this legitimately.</dd>
+<dt>Confidence</dt><dd>medium <span class="dim">(EML-DOM-001)</span></dd>
+</dl>
+</section>
+<section class="finding">
+<h3><span class="sev medium">medium</span>URL uses an IP address instead of a domain (1)</h3>
+<dl>
+<dt>Why</dt><dd>Public services are normally reached by name; a bare address avoids domain reputation and registration records.</dd>
+<dt>Evidence</dt><dd>part 1.1.1, text: <code>hxxp://198.51.100.7/invoice</code></dd>
+<dt>Caveat</dt><dd>Internal tools and devices are often linked by address.</dd>
+<dt>Confidence</dt><dd>medium <span class="dim">(EML-URL-002)</span></dd>
+</dl>
+</section>
+<section class="finding">
+<h3><span class="sev medium">medium</span>HTML body contains a form</h3>
+<dl>
+<dt>Why</dt><dd>A form inside a message can collect credentials without a visible web page.</dd>
+<dt>Caveat</dt><dd>Some surveys embed forms. Many clients disable them.</dd>
+<dt>Confidence</dt><dd>medium <span class="dim">(EML-URL-006)</span></dd>
+</dl>
+</section>
+<section class="finding">
+<h3><span class="sev low">low</span>Return-Path domain differs from From domain</h3>
+<dl>
+<dt>Why</dt><dd>The envelope sender, which SPF checks, belongs to a different organisation than the visible sender.</dd>
+<dt>Evidence</dt><dd>From: <code>notice@bank.example</code></dd>
+<dt>Evidence</dt><dd>Return-Path: <code>bounce@mailer.test</code></dd>
+<dt>Caveat</dt><dd>Very common with bulk mail providers; weigh it together with DKIM and DMARC results.</dd>
+<dt>Confidence</dt><dd>low <span class="dim">(EML-DOM-002)</span></dd>
+</dl>
+</section>
+<section class="finding">
+<h3><span class="sev info">info</span>DKIM result: none</h3>
+<dl>
+<dt>Why</dt><dd>DKIM checks whether a domain signed the message and it was not altered. Reported outcome: no policy or signature was found.</dd>
+<dt>Evidence</dt><dd>Authentication-Results: <code>dkim=none</code></dd>
+<dt>Caveat</dt><dd>Forwarding and mailing lists can break SPF and DKIM. The header&#39;s origin was not verified; pass --trusted-authserv-id to confirm it.</dd>
+<dt>Confidence</dt><dd>medium <span class="dim">(EML-DKIM-001)</span></dd>
+</dl>
+</section>
+<dl>
+<dt>Subject</dt><dd>Ödeme hatırlatması</dd>
+<dt>Date</dt><dd>Mon, 5 Oct 2026 12:15:28 +0300</dd>
+<dt>From</dt><dd>support@bank.example &lt;notice@bank.example&gt;</dd>
+<dt>To</dt><dd>analyst@corp.example</dd>
+<dt>Cc</dt><dd>-</dd>
+<dt>Reply-To</dt><dd>Accounts &lt;accounts@collector.test&gt;</dd>
+<dt>Return-Path</dt><dd>bounce@mailer.test</dd>
+<dt>Message-ID</dt><dd>&lt;synthetic-0001@mailer.test&gt;</dd>
+</dl>
+<h3>Authentication</h3>
+<p>Source: UNVERIFIED: topmost header used, origin not confirmed. Results were read from the message, not recomputed.</p>
+<div class="scroll"><table><thead><tr><th scope="col">Method</th><th scope="col">Result</th><th scope="col">Domain</th><th scope="col">Aligned</th><th scope="col">Meaning</th></tr></thead><tbody>
+<tr><td>SPF</td><td>pass</td><td>mailer.test</td><td>no</td><td>check passed, but for mailer.test, which is not aligned with the visible From domain</td></tr>
+<tr><td>DKIM</td><td>none</td><td>-</td><td>-</td><td>no policy or signature was found</td></tr>
+<tr><td>DMARC</td><td>fail</td><td>bank.example</td><td>-</td><td>check failed</td></tr>
+</tbody></table></div>
+<h3>Received chain, oldest first</h3>
+<p class="dim">Hops before your own mail servers are claims by the sender.</p>
+<div class="scroll"><table><thead><tr><th scope="col">#</th><th scope="col">From</th><th scope="col">IP</th><th scope="col">By</th><th scope="col">Time (UTC)</th><th scope="col">Delay</th></tr></thead><tbody>
+<tr><td class="num">1</td><td>workstation</td><td>192.168.1.20</td><td>relay.mailer.test</td><td class="num">2026-10-05 09:15:30</td><td class="num">-</td></tr>
+<tr><td class="num">2</td><td>relay.mailer.test</td><td>203.0.113.45</td><td>mx.corp.example</td><td class="num">2026-10-05 09:15:42</td><td class="num">12s</td></tr>
+</tbody></table></div>
+
+<h3>URLs (4)</h3>
+<div class="scroll"><table><thead><tr><th scope="col">Part</th><th scope="col">Found in</th><th scope="col">URL</th><th scope="col">Link text</th></tr></thead><tbody>
+<tr><td class="num">1.1.1</td><td>text</td><td class="mono">hxxp://198[.]51[.]100[.]7/invoice</td><td>-</td></tr>
+<tr><td class="num">1.1.2</td><td>a[href]</td><td class="mono">hxxps://login[.]collector[.]test/session</td><td>hxxps://www.bank.example/login</td></tr>
+<tr><td class="num">1.1.2</td><td>img[src]</td><td class="mono">hxxps://track[.]mailer[.]test/open.gif</td><td>-</td></tr>
+<tr><td class="num">1.1.2</td><td>form[action]</td><td class="mono">hxxps://login[.]collector[.]test/submit</td><td>-</td></tr>
+</tbody></table></div>
+<h3>Attachments (1)</h3>
+<dl>
+<dt>Name</dt><dd>invoice.pdf.exe</dd>
+<dt>Declared type</dt><dd>application/octet-stream, 44 bytes, part 1.2</dd>
+<dt>MD5</dt><dd class="mono">7b7d813b4c5fc5dea7ac01d0e1facf96</dd>
+<dt>SHA-1</dt><dd class="mono">1bf0d6ee3950c371ed6a5b9e3e6d1863bd790340</dd>
+<dt>SHA-256</dt><dd class="mono">a751d68f58456481b6e8b9389324d182232fe2dfea2ceb0042b22948f0f6bb34</dd>
+
+</dl>
+
+<h2>Threat Intelligence Results</h2>
+<div class="warn"><strong>Synthetic sample data.</strong> These answers are invented and do not count towards the risk level.</div><section class="finding">
+<h3><span class="sev medium">medium</span>Flagged by engines on VirusTotal</h3>
+<dl>
+<dt>Why</dt><dd>Security vendors classify this indicator as malicious or suspicious.</dd>
+<dt>Evidence</dt><dd>ip: <code>198[.]51[.]100[.]23</code></dd>
+<dt>Evidence</dt><dd>VirusTotal: <code>6 of 87 engines say malicious, 1 suspicious.</code></dd>
+<dt>Caveat</dt><dd>Engines copy each other&#39;s results, and shared hosting can give harmless sites a bad reputation.</dd>
+<dt>Confidence</dt><dd>medium <span class="dim">(INT-VTL-001)</span></dd>
+</dl>
+</section>
+<section class="finding">
+<h3><span class="sev medium">medium</span>Reported to AbuseIPDB</h3>
+<dl>
+<dt>Why</dt><dd>Users reported abusive traffic from this address.</dd>
+<dt>Evidence</dt><dd>ip: <code>198[.]51[.]100[.]23</code></dd>
+<dt>Evidence</dt><dd>AbuseIPDB: <code>18 report(s) from 7 user(s) in 30 days; abuse confidence 64%.</code></dd>
+<dt>Caveat</dt><dd>Addresses are reassigned and shared (NAT, VPN, cloud). Reports are not verified.</dd>
+<dt>Confidence</dt><dd>medium <span class="dim">(INT-ABU-001)</span></dd>
+</dl>
+</section>
+<section class="finding">
+<h3><span class="sev low">low</span>Flagged by engines on VirusTotal</h3>
+<dl>
+<dt>Why</dt><dd>Security vendors classify this indicator as malicious or suspicious. So few detections are often false positives.</dd>
+<dt>Evidence</dt><dd>domain: <code>collector[.]test</code></dd>
+<dt>Evidence</dt><dd>VirusTotal: <code>2 of 92 engines say malicious, 0 suspicious.</code></dd>
+<dt>Caveat</dt><dd>Engines copy each other&#39;s results, and shared hosting can give harmless sites a bad reputation.</dd>
+<dt>Confidence</dt><dd>low <span class="dim">(INT-VTL-001)</span></dd>
+</dl>
+</section>
+<section class="finding">
+<h3><span class="sev low">low</span>Mentioned in OTX community pulses</h3>
+<dl>
+<dt>Why</dt><dd>Community members included this indicator in threat reports, which may give context on related activity.</dd>
+<dt>Evidence</dt><dd>domain: <code>collector[.]test</code></dd>
+<dt>Evidence</dt><dd>AlienVault OTX: <code>Listed in 1 community pulse(s).</code></dd>
+<dt>Caveat</dt><dd>Anyone can publish a pulse, and very popular legitimate sites appear in many of them.</dd>
+<dt>Confidence</dt><dd>low <span class="dim">(INT-OTX-001)</span></dd>
+</dl>
+</section>
+<section class="finding">
+<h3><span class="sev low">low</span>Mentioned in OTX community pulses</h3>
+<dl>
+<dt>Why</dt><dd>Community members included this indicator in threat reports, which may give context on related activity.</dd>
+<dt>Evidence</dt><dd>ip: <code>198[.]51[.]100[.]23</code></dd>
+<dt>Evidence</dt><dd>AlienVault OTX: <code>Listed in 2 community pulse(s).</code></dd>
+<dt>Caveat</dt><dd>Anyone can publish a pulse, and very popular legitimate sites appear in many of them.</dd>
+<dt>Confidence</dt><dd>low <span class="dim">(INT-OTX-001)</span></dd>
+</dl>
+</section>
+<p>Mode: SYNTHETIC SAMPLE DATA, not real intelligence.</p>
+<p class="dim">Sources are shown separately and are not combined into a score. "No record" does not mean safe.</p>
+<h3>domain: <code>collector[.]test</code></h3>
+<div class="scroll"><table><thead><tr><th scope="col">Source</th><th scope="col">Status</th><th scope="col">Answer</th><th scope="col">Source data from</th><th scope="col">Queried</th></tr></thead><tbody>
+<tr><td>VirusTotal</td><td>found</td><td>2 of 92 engines say malicious, 0 suspicious.</td><td class="num">2026-10-05</td><td class="num">2026-12-19 14:20 UTC</td></tr>
+<tr><td>AlienVault OTX</td><td>found</td><td>Listed in 1 community pulse(s).<br><span class="dim">Synthetic pulse A</span></td><td class="num">2026-10-05</td><td class="num">2026-12-19 14:20 UTC</td></tr>
+<tr><td>AbuseIPDB</td><td>unsupported</td><td>Does not cover domain indicators.</td><td class="num">-</td><td class="num">-</td></tr>
+</tbody></table></div>
+<h3>ip: <code>198[.]51[.]100[.]23</code></h3>
+<div class="scroll"><table><thead><tr><th scope="col">Source</th><th scope="col">Status</th><th scope="col">Answer</th><th scope="col">Source data from</th><th scope="col">Queried</th></tr></thead><tbody>
+<tr><td>VirusTotal</td><td>found</td><td>6 of 87 engines say malicious, 1 suspicious.</td><td class="num">2026-10-05</td><td class="num">2026-12-19 14:20 UTC</td></tr>
+<tr><td>AlienVault OTX</td><td>found</td><td>Listed in 2 community pulse(s).<br><span class="dim">Synthetic pulse A</span><br><span class="dim">Synthetic pulse B</span></td><td class="num">2026-10-05</td><td class="num">2026-12-19 14:20 UTC</td></tr>
+<tr><td>AbuseIPDB</td><td>found</td><td>18 report(s) from 7 user(s) in 30 days; abuse confidence 64%.<br><span class="dim">Synthetic Hosting</span><br><span class="dim">Data Center/Web Hosting/Transit</span></td><td class="num">2026-10-04</td><td class="num">2026-12-19 14:20 UTC</td></tr>
+</tbody></table></div>
+
+<h2>MITRE ATT&amp;CK Mapping</h2>
+<p>ATT&amp;CK Enterprise 20.1. A <strong>predicted</strong> mapping is a suggestion without analyst approval.</p>
+<section class="finding">
+<h3><span class="sev low">confirmed</span>T1684.002 Social Engineering: Email Spoofing</h3>
+<dl>
+<dt>Tactic</dt><dd>Stealth</dd>
+<dt>Observation</dt><dd>DMARC result: fail: dmarc=fail (bank.example) <span class="dim">(EML-DMARC-001)</span></dd>
+<dt>Why</dt><dd>The receiving server could not confirm the visible From domain, as with a forged sender address.</dd>
+<dt>Confidence</dt><dd>low</dd>
+<dt>Origin</dt><dd>automatic <span class="dim">(M1)</span></dd>
+<dt>Analyst review</dt><dd>Example Analyst, 2026-12-19 14:20 UTC: Compared with the gateway log.</dd>
+<dt>Reference</dt><dd>attack.mitre.org/techniques/T1684/002/</dd>
+</dl>
+</section>
+<section class="finding">
+<h3><span class="sev medium">predicted</span>T1566.002 Phishing: Spearphishing Link</h3>
+<dl>
+<dt>Tactic</dt><dd>Initial Access</dd>
+<dt>Observation</dt><dd>Link text shows a different domain than its target (1): text: hxxps://www.bank.example/login -&gt; link: hxxps://login.collector.test/session <span class="dim">(EML-URL-001)</span></dd>
+<dt>Why</dt><dd>The message contains a link built in a way that hides or disguises its destination.</dd>
+<dt>Confidence</dt><dd>medium</dd>
+<dt>Origin</dt><dd>automatic <span class="dim">(M2)</span></dd>
+<dt>Analyst review</dt><dd>none yet</dd>
+<dt>Reference</dt><dd>attack.mitre.org/techniques/T1566/002/</dd>
+</dl>
+</section>
+<section class="finding">
+<h3><span class="sev medium">predicted</span>T1566.001 Phishing: Spearphishing Attachment</h3>
+<dl>
+<dt>Tactic</dt><dd>Initial Access</dd>
+<dt>Observation</dt><dd>Attachment hides an executable type behind a double extension: invoice.pdf.exe; a751d68f58456481b6e8b9389324d182232fe2dfea2ceb0042b22948f0f6bb34 <span class="dim">(EML-ATT-002)</span></dd>
+<dt>Why</dt><dd>The message delivers a file of a kind that can run code or show a fake page when opened.</dd>
+<dt>Confidence</dt><dd>medium</dd>
+<dt>Origin</dt><dd>automatic <span class="dim">(M3)</span></dd>
+<dt>Analyst review</dt><dd>none yet</dd>
+<dt>Reference</dt><dd>attack.mitre.org/techniques/T1566/001/</dd>
+</dl>
+</section>
+<section class="finding">
+<h3><span class="sev medium">predicted</span>T1036.007 Masquerading: Double File Extension</h3>
+<dl>
+<dt>Tactic</dt><dd>Stealth</dd>
+<dt>Observation</dt><dd>Attachment hides an executable type behind a double extension: invoice.pdf.exe; a751d68f58456481b6e8b9389324d182232fe2dfea2ceb0042b22948f0f6bb34 <span class="dim">(EML-ATT-002)</span></dd>
+<dt>Why</dt><dd>The name shows a harmless extension in front of the real, executable one.</dd>
+<dt>Confidence</dt><dd>medium</dd>
+<dt>Origin</dt><dd>automatic <span class="dim">(M4)</span></dd>
+<dt>Analyst review</dt><dd>none yet</dd>
+<dt>Reference</dt><dd>attack.mitre.org/techniques/T1036/007/</dd>
+</dl>
+</section>
+<section class="finding">
+<h3><span class="sev medium">predicted</span>T1027.002 Obfuscated Files or Information: Software Packing</h3>
+<dl>
+<dt>Tactic</dt><dd>Stealth</dd>
+<dt>Observation</dt><dd>High entropy code section: entropy 7.82 <span class="dim">(FIL-PE-001)</span></dd>
+<dt>Why</dt><dd>The program&#39;s sections look packed, which hides code from static analysis.</dd>
+<dt>Observation</dt><dd>Section is both writable and executable: .text <span class="dim">(FIL-PE-002)</span></dd>
+<dt>Why</dt><dd>The program&#39;s sections look packed, which hides code from static analysis.</dd>
+<dt>Confidence</dt><dd>low</dd>
+<dt>Origin</dt><dd>automatic <span class="dim">(M5)</span></dd>
+<dt>Analyst review</dt><dd>none yet</dd>
+<dt>Reference</dt><dd>attack.mitre.org/techniques/T1027/002/</dd>
+</dl>
+</section>
+<section class="finding">
+<h3><span class="sev info">rejected</span>T1055 Process Injection</h3>
+<dl>
+<dt>Tactic</dt><dd>Stealth, Privilege Escalation</dd>
+<dt>Observation</dt><dd>Imports functions that can alter other processes: CreateRemoteThread, WriteProcessMemory <span class="dim">(FIL-PE-004)</span></dd>
+<dt>Why</dt><dd>The program imports functions used to run code in other processes. An import does not show that it is used this way.</dd>
+<dt>Confidence</dt><dd>low</dd>
+<dt>Origin</dt><dd>automatic <span class="dim">(M6)</span></dd>
+<dt>Analyst review</dt><dd>Example Analyst, 2026-12-19 14:20 UTC: Imports only; no supporting evidence.</dd>
+<dt>Reference</dt><dd>attack.mitre.org/techniques/T1055/</dd>
+</dl>
+</section>
+
+<h2>Detection Findings</h2>
+<h3>YARA: synthetic.exe</h3>
+<section class="finding">
+<h3><span class="sev medium">medium</span>YARA rule matched: Synthetic_Triage_Marker</h3>
+<dl>
+<dt>Why</dt><dd>The condition of a rule you supplied is true for this file. The rule describes itself as: Finds the marker in this project&#39;s harmless sample files</dd>
+<dt>Evidence</dt><dd>rule file: <code>synthetic_marker.yar</code></dd>
+<dt>Evidence</dt><dd>$marker at offset 0x2201: <code>TTW-SYNTHETIC-SAMPLE</code></dd>
+<dt>Caveat</dt><dd>Severity is fixed, not taken from the rule. A match is only as reliable as the rule, and broad rules also match harmless files.</dd>
+<dt>Confidence</dt><dd>medium <span class="dim">(FIL-YAR-001)</span></dd>
+</dl>
+</section>
+<p>1 rule match(es) from 1 rule file(s).</p>
+<section class="finding">
+<h3>Synthetic_Triage_Marker</h3>
+<dl>
+<dt>Rule file</dt><dd>synthetic_marker.yar</dd>
+<dt>Tags</dt><dd>demo</dd>
+<dt>description</dt><dd>Finds the marker in this project&#39;s harmless sample files</dd>
+<dt>author</dt><dd>Threat Triage Workbench</dd>
+<dt>String hits</dt><dd>1</dd>
+</dl>
+<div class="scroll"><table><thead><tr><th scope="col">String</th><th scope="col">Offset</th><th scope="col">Length</th><th scope="col">Data</th></tr></thead><tbody>
+<tr><td class="mono">$marker</td><td class="num">0x2201</td><td class="num">20</td><td class="mono">TTW-SYNTHETIC-SAMPLE</td></tr>
+</tbody></table></div>
+</section>
+<details><summary>Rule files used</summary><ul><li>synthetic_marker.yar <code>425b18fa795874f4daa64e8fcf92923fbf49a47b4c78834e85dc5f1ba635cfe7</code></li></ul></details>
+
+<h2>Risk Assessment</h2>
+<dl>
+<dt>Computed level</dt><dd><strong>high</strong> (13 points)</dd>
+
+</dl>
+<div class="scroll"><table><thead><tr><th scope="col">Area</th><th scope="col">Points</th><th scope="col">Strongest finding</th></tr></thead><tbody>
+<tr><td>Sender identity</td><td class="num">3</td><td>DMARC result: fail (EML-DMARC-001, high, confidence medium)</td></tr><tr><td>Links</td><td class="num">3</td><td>Link text shows a different domain than its target (1) (EML-URL-001, high, confidence medium)</td></tr><tr><td>Files and attachments</td><td class="num">3</td><td>Attachment hides an executable type behind a double extension (EML-ATT-002, high, confidence high)</td></tr><tr><td>YARA detections</td><td class="num">2</td><td>YARA rule matched: Synthetic_Triage_Marker (FIL-YAR-001, medium, confidence medium)</td></tr><tr><td>Analyst-confirmed techniques</td><td class="num">2</td><td>T1684.002</td></tr>
+</tbody></table></div>
+<p class="dim">Each area counts once, with its strongest finding: high 3, medium 2, low 1, one less if confidence is low. Confirmed techniques add 2 but are not an area. High needs 5 points and two areas with at least 2; moderate needs 3 points.</p>
+<ul><li>The level sets a priority for review. It is not a verdict on the sample.</li><li>Synthetic sample data is in this case and was left out of the level.</li><li>The level assumes that all analyses in the case belong together.</li></ul>
+
+<h2>Analyst Notes</h2>
+<h3>Example Analyst, 2026-12-19 14:20 UTC</h3><p>All data in this case is synthetic.</p>
+<h2>Recommendations</h2>
+<h3>From the analyst</h3>
+<p>Block the sender domain at the gateway.</p><p class="dim">Example Analyst, 2026-12-19 14:20 UTC</p><h3>Suggested by the tool, not reviewed</h3>
+<ul><li>Verify the request with the claimed sender through a known, separate channel, and search the mail gateway for other messages from the same sender or Reply-To. <span class="dim">Because: DMARC result: fail (EML-DMARC-001)</span></li><li>Search proxy and DNS logs for the listed hosts to see whether anyone opened the links. If credentials may have been entered, reset them and review sign-in logs. <span class="dim">Because: Link text shows a different domain than its target (1) (EML-URL-001)</span></li><li>Search mailboxes and endpoints for the attachment&#39;s SHA-256, and find out whether a recipient opened it. <span class="dim">Because: Attachment hides an executable type behind a double extension (EML-ATT-002)</span></li><li>Search endpoints for the file&#39;s SHA-256. If static results stay inconclusive, hand the file to malware analysis in an isolated environment. <span class="dim">Because: High entropy code section (FIL-PE-001)</span></li><li>Read the matching YARA rule and check the matched strings in context before relying on the detection. <span class="dim">Because: YARA rule matched: Synthetic_Triage_Marker (FIL-YAR-001)</span></li><li>Review the predicted ATT&amp;CK mappings and confirm or reject each one. <span class="dim">Because: Not reviewed: M2, M3, M4, M5</span></li></ul>
+
+<h2>Source References</h2>
+<ul><li>VirusTotal: www.virustotal.com/gui/domain/collector.test</li><li>AlienVault OTX: otx.alienvault.com/indicator/domain/collector.test</li><li>VirusTotal: www.virustotal.com/gui/ip-address/198.51.100.23</li><li>AlienVault OTX: otx.alienvault.com/indicator/ip/198.51.100.23</li><li>AbuseIPDB: www.abuseipdb.com/check/198.51.100.23</li><li>MITRE ATT&amp;CK T1684.002: attack.mitre.org/techniques/T1684/002/</li><li>MITRE ATT&amp;CK T1566.002: attack.mitre.org/techniques/T1566/002/</li><li>MITRE ATT&amp;CK T1566.001: attack.mitre.org/techniques/T1566/001/</li><li>MITRE ATT&amp;CK T1036.007: attack.mitre.org/techniques/T1036/007/</li><li>MITRE ATT&amp;CK T1027.002: attack.mitre.org/techniques/T1027/002/</li><li>MITRE ATT&amp;CK T1055: attack.mitre.org/techniques/T1055/</li><li>ATT&amp;CK Enterprise 20.1 (2026-11-05), raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack-20.1.json. © 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation.</li></ul>
+<h3>Case history</h3>
+<ul><li>2026-12-19 14:20 UTC: Case created</li><li>2026-12-19 14:20 UTC: Added email analysis d1016cc3-a6f4-48da-9fee-fde33d110055</li><li>2026-12-19 14:20 UTC: Added file analysis 1c3e99a7-a508-4d95-8041-cb647e26c30c</li><li>2026-12-19 14:20 UTC: Added indicator lookup analysis 4742f111-222f-4f79-bc44-72ae9f754b8f</li><li>2026-12-19 14:20 UTC, Example Analyst: Reviewed M1: status predicted -&gt; confirmed. Compared with the gateway log.</li><li>2026-12-19 14:20 UTC, Example Analyst: Reviewed M6: status predicted -&gt; rejected. Imports only; no supporting evidence.</li><li>2026-12-19 14:20 UTC, Example Analyst: Added a note</li><li>2026-12-19 14:20 UTC, Example Analyst: Added a recommendation</li></ul>
+</main></body>
+</html>

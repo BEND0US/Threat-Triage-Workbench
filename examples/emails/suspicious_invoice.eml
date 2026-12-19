@@ -1,0 +1,44 @@
+Return-Path: <bounce@mailer.test>
+Authentication-Results: mx.corp.example;
+ spf=pass (sender IP is 203.0.113.45) smtp.mailfrom=mailer.test;
+ dkim=none; dmarc=fail action=none header.from=bank.example
+Received: from relay.mailer.test (relay.mailer.test [203.0.113.45])
+ by mx.corp.example (Postfix) with ESMTPS id 4ABC123
+ for <analyst@corp.example>; Mon, 5 Oct 2026 09:15:42 +0000
+Received: from workstation (unknown [192.168.1.20])
+ by relay.mailer.test with ESMTPA id 77;
+ Mon, 5 Oct 2026 12:15:30 +0300
+From: "support@bank.example" <notice@bank.example>
+Reply-To: Accounts <accounts@collector.test>
+To: analyst@corp.example
+Subject: =?utf-8?B?w5ZkZW1lIGhhdMSxcmxhdG1hc8Sx?=
+Date: Mon, 5 Oct 2026 12:15:28 +0300
+Message-ID: <synthetic-0001@mailer.test>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="outer"
+
+--outer
+Content-Type: multipart/alternative; boundary="inner"
+
+--inner
+Content-Type: text/plain; charset=utf-8
+
+SYNTHETIC SAMPLE. Review your invoice: http://198.51.100.7/invoice.
+
+--inner
+Content-Type: text/html; charset=utf-8
+
+<html><body>
+<p>SYNTHETIC SAMPLE</p>
+<a href="https://login.collector.test/session">https://www.bank.example/login</a>
+<img src="https://track.mailer.test/open.gif">
+<form action="https://login.collector.test/submit"><input name="user"></form>
+</body></html>
+--inner--
+--outer
+Content-Type: application/octet-stream
+Content-Disposition: attachment; filename="invoice.pdf.exe"
+Content-Transfer-Encoding: base64
+
+SGFybWxlc3Mgc3ludGhldGljIHRleHQuIE5vdCBhbiBleGVjdXRhYmxlLgo=
+--outer--
