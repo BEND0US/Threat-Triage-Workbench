@@ -1,0 +1,19 @@
+.venv/
+.python/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+dist/
+build/
+*.egg-info/
+.env
+.env.*
+!.env.example
+.DS_Store
+# Real samples and generated reports must never be committed.
+/samples/
+/reports/
