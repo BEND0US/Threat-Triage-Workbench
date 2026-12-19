@@ -1,0 +1,10 @@
+<p>Mode: {{ mode_text[r.threat_intel.mode] }}.</p>
+<p class="dim">Sources are shown separately and are not combined into a score. "No record" does not mean safe.</p>
+{% for l in r.threat_intel.lookups %}
+<h3>{{ l.type.value }}: <code>{{ l.defanged }}</code></h3>
+<div class="scroll"><table><thead><tr><th scope="col">Source</th><th scope="col">Status</th><th scope="col">Answer</th><th scope="col">Source data from</th><th scope="col">Queried</th></tr></thead><tbody>
+{% for x in l.results %}
+<tr><td>{{ x.source }}</td><td>{{ x.status.value }}</td><td>{{ x.summary }}{% for c in x.context %}<br><span class="dim">{{ c }}</span>{% endfor %}</td><td class="num">{{ x.source_updated_at.strftime("%Y-%m-%d") if x.source_updated_at else "-" }}</td><td class="num">{{ when(x) }}</td></tr>
+{% endfor %}
+</tbody></table></div>
+{% endfor %}

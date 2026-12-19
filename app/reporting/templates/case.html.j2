@@ -1,0 +1,113 @@
+{% extends "layout.html.j2" %}
+{% block title %}Case report: {{ c.title }}{% endblock %}
+{% block content %}
+{% import "macros.html.j2" as m %}
+<h1>Case report</h1>
+<p class="dim">{{ c.title }}</p>
+
+<h2>Executive Summary</h2>
+{% for line in summary %}<p>{{ line }}</p>{% endfor %}
+{{ m.severity_counts(counts) }}
+<p>{{ p.disclaimer }}</p>
+{% for r in c.analyses %}{{ m.incomplete(r) }}{% endfor %}
+
+<h2>Analysis Information</h2>
+<dl>
+<dt>Case ID</dt><dd class="mono">{{ c.case_id }}</dd>
+<dt>Created</dt><dd>{{ c.created_at.strftime("%Y-%m-%d %H:%M UTC") }}</dd>
+<dt>Report generated</dt><dd>{{ p.generated_at.strftime("%Y-%m-%d %H:%M UTC") }}</dd>
+<dt>Not performed</dt><dd>{{ not_performed }}</dd>
+</dl>
+{% for r in c.analyses %}
+<h3>{{ r.subject.kind|capitalize }}: {{ r.subject.filename }}</h3>
+<dl>{{ m.subject(r) }}</dl>
+{% endfor %}
+
+<h2>Identified Indicators</h2>
+<p class="dim">Observed in the analyses and shown defanged. Being listed does not imply malice.</p>
+{% if p.shared_indicators %}
+<h3>Seen in more than one analysis</h3>
+<ul>{% for s in p.shared_indicators %}<li>{{ s.indicator.type.value }}: <code>{{ s.indicator.defanged }}</code> in {{ s.analyses|length }} analyses</li>{% endfor %}</ul>
+{% endif %}
+{{ m.indicator_table(p.indicators) }}
+
+<h2>File Analysis Findings</h2>
+{% for r in c.analyses if r.file %}
+<h3>{{ r.subject.filename }}</h3>
+{% for f in r.findings if not f.rule_id.startswith("FIL-YAR") %}{{ m.finding(f) }}{% else %}<p>No rule matched.</p>{% endfor %}
+{% include "file.html.j2" %}
+{% else %}<p>No file was analysed in this case.</p>{% endfor %}
+
+<h2>Email Analysis Findings</h2>
+{% for r in c.analyses if r.email %}
+<h3>{{ r.subject.filename }}</h3>
+{% for f in r.findings %}{{ m.finding(f) }}{% else %}<p>No rule matched.</p>{% endfor %}
+{% include "email.html.j2" %}
+{% else %}<p>No email was analysed in this case.</p>{% endfor %}
+
+<h2>Threat Intelligence Results</h2>
+{% for r in c.analyses if r.threat_intel %}
+{% if r.threat_intel.mode.value == "sample" %}<div class="warn"><strong>Synthetic sample data.</strong> These answers are invented and do not count towards the risk level.</div>{% endif %}
+{% for f in r.findings %}{{ m.finding(f) }}{% endfor %}
+{% include "intel.html.j2" %}
+{% else %}<p>No lookups are part of this case.</p>{% endfor %}
+
+<h2>MITRE ATT&amp;CK Mapping</h2>
+<p>ATT&amp;CK Enterprise {{ c.attack_source.version }}. A <strong>predicted</strong> mapping is a suggestion without analyst approval.</p>
+{% for a in c.mappings %}
+<section class="finding">
+<h3><span class="sev {{ status_style[a.status] }}">{{ a.status.value }}</span>{{ a.technique_id }} {{ a.technique_name }}</h3>
+<dl>
+<dt>Tactic</dt><dd>{{ a.tactics|join(", ") }}</dd>
+{% for o in a.observations %}
+<dt>Observation</dt><dd>{{ o.text }}{% if o.rule_id %} <span class="dim">({{ o.rule_id }})</span>{% endif %}</dd>
+<dt>Why</dt><dd>{{ o.rationale }}</dd>
+{% endfor %}
+<dt>Confidence</dt><dd>{{ a.confidence.value }}</dd>
+<dt>Origin</dt><dd>{{ a.origin.value }} <span class="dim">({{ a.id }})</span></dd>
+<dt>Analyst review</dt><dd>{% if a.reviewed_by %}{{ a.reviewed_by }}, {{ a.reviewed_at.strftime("%Y-%m-%d %H:%M UTC") }}: {{ a.review_note }}{% if a.status.value == "predicted" %} (reopened){% endif %}{% else %}none yet{% endif %}</dd>
+<dt>Reference</dt><dd>{{ a.reference|replace("https://", "") }}</dd>
+</dl>
+</section>
+{% else %}<p>No technique was mapped.</p>{% endfor %}
+
+<h2>Detection Findings</h2>
+{% for r in c.analyses if r.file %}
+<h3>YARA: {{ r.subject.filename }}</h3>
+{% for f in r.findings if f.rule_id.startswith("FIL-YAR") %}{{ m.finding(f) }}{% endfor %}
+{% include "yara.html.j2" %}
+{% else %}<p>No file was scanned with YARA.</p>{% endfor %}
+
+<h2>Risk Assessment</h2>
+<dl>
+<dt>Computed level</dt><dd><strong>{{ p.risk.level.value }}</strong> ({{ p.risk.points }} points)</dd>
+{% if c.risk_decision %}<dt>Analyst level</dt><dd><strong>{{ c.risk_decision.level.value }}</strong>, {{ c.risk_decision.analyst }}, {{ c.risk_decision.at.strftime("%Y-%m-%d %H:%M UTC") }}: {{ c.risk_decision.reason }}</dd>{% endif %}
+
+</dl>
+{% if p.risk.contributions %}
+<div class="scroll"><table><thead><tr><th scope="col">Area</th><th scope="col">Points</th><th scope="col">Strongest finding</th></tr></thead><tbody>
+{% for x in p.risk.contributions %}<tr><td>{{ x.area }}</td><td class="num">{{ x.points }}</td><td>{{ x.reason }}</td></tr>{% endfor %}
+
+</tbody></table></div>
+{% endif %}
+<p class="dim">{{ p.risk.explanation }}</p>
+<ul>{% for x in p.risk.caveats %}<li>{{ x }}</li>{% endfor %}</ul>
+
+<h2>Analyst Notes</h2>
+{% for n in c.notes %}<h3>{{ n.analyst }}, {{ n.at.strftime("%Y-%m-%d %H:%M UTC") }}</h3>{{ m.paragraphs(n.text) }}{% else %}<p>None.</p>{% endfor %}
+
+<h2>Recommendations</h2>
+{% if c.recommendations %}
+<h3>From the analyst</h3>
+{% for n in c.recommendations %}{{ m.paragraphs(n.text) }}<p class="dim">{{ n.analyst }}, {{ n.at.strftime("%Y-%m-%d %H:%M UTC") }}</p>{% endfor %}
+{% endif %}
+{% if p.suggested_actions %}
+<h3>Suggested by the tool, not reviewed</h3>
+<ul>{% for s in p.suggested_actions %}<li>{{ s.text }} <span class="dim">Because: {{ s.because }}</span></li>{% endfor %}</ul>
+{% elif not c.recommendations %}<p>None.</p>{% endif %}
+
+<h2>Source References</h2>
+<ul>{% for text in references %}<li>{{ text }}</li>{% endfor %}</ul>
+<h3>Case history</h3>
+<ul>{% for e in c.history %}<li>{{ e.at.strftime("%Y-%m-%d %H:%M UTC") }}{{ ", " ~ e.analyst if e.analyst else "" }}: {{ e.action }}</li>{% endfor %}</ul>
+{% endblock %}

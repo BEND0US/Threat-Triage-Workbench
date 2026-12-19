@@ -1,0 +1,51 @@
+{% set f = r.file %}
+<dl>
+<dt>Content type</dt><dd>{{ f.type.description }}</dd>
+<dt>Extension</dt><dd>{{ f.extension or "-" }}</dd>
+<dt>First bytes</dt><dd class="mono">{{ f.leading_bytes }}</dd>
+<dt>Entropy</dt><dd>{{ "%.2f"|format(f.entropy) }} of 8 bits per byte</dd>
+{% if f.modified_at %}<dt>Modified</dt><dd>{{ f.modified_at.strftime("%Y-%m-%d %H:%M:%S UTC") }} <span class="dim">(file system time)</span></dd>{% endif %}
+
+</dl>
+{% if f.archive %}
+<h3>Archive entries ({{ f.archive.entry_count }})</h3>
+<p>Password protected: {{ "yes" if f.archive.encrypted else "no" }}. Entries were not decompressed.</p>
+<details><summary>First {{ f.archive.entries|length }} names</summary><ul>{% for n in f.archive.entries %}<li><code>{{ n }}</code></li>{% endfor %}</ul></details>
+{% endif %}
+{% if f.pe %}
+{% set pe = f.pe %}
+<h3>PE metadata</h3>
+<dl>
+<dt>Format</dt><dd>{{ pe.format }}, {{ pe.machine }}, {{ "DLL" if pe.is_dll else "EXE" }}, {{ pe.subsystem }}</dd>
+<dt>Compile time</dt><dd>{{ pe.timestamp.strftime("%Y-%m-%d %H:%M:%S UTC") if pe.timestamp else "-" }} <span class="dim">(can be forged)</span></dd>
+<dt>Entry point</dt><dd class="mono">{{ "%#x"|format(pe.entry_point) }} in {{ pe.entry_section or "(no section)" }}</dd>
+<dt>Imphash</dt><dd class="mono">{{ pe.imphash or "-" }}</dd>
+<dt>Signature</dt><dd>{{ "present, not validated" if pe.has_signature else "none embedded" }}</dd>
+<dt>Overlay</dt><dd>{{ pe.overlay_size }} bytes</dd>
+{% if pe.pdb_path %}<dt>PDB path</dt><dd class="mono">{{ pe.pdb_path }}</dd>{% endif %}
+
+{% for k, v in pe.version_info.items() %}<dt>{{ k }}</dt><dd>{{ v }}</dd>
+{% endfor %}
+</dl>
+<h3>Sections</h3>
+<div class="scroll"><table><thead><tr><th scope="col">Name</th><th scope="col">Address</th><th scope="col">Virtual size</th><th scope="col">Raw size</th><th scope="col">Entropy</th><th scope="col">Access</th></tr></thead><tbody>
+{% for s in pe.sections %}
+<tr><td class="mono">{{ s.name }}</td><td class="num">{{ "%#x"|format(s.virtual_address) }}</td><td class="num">{{ s.virtual_size }}</td><td class="num">{{ s.raw_size }}</td><td class="num">{{ "%.2f"|format(s.entropy) }}</td><td>{{ "write " if s.writable else "" }}{{ "execute" if s.executable else "" }}</td></tr>
+{% endfor %}
+</tbody></table></div>
+<h3>Imports ({{ pe.imports|length }} libraries)</h3>
+{% for i in pe.imports %}<details><summary><code>{{ i.library }}</code> ({{ i.functions|length }})</summary><p><code>{{ i.functions|join(", ") }}</code></p></details>
+{% endfor %}
+{% if pe.exports %}<h3>Exports ({{ pe.exports|length }})</h3><details><summary>Names</summary><p><code>{{ pe.exports|join(", ") }}</code></p></details>{% endif %}
+{% endif %}
+
+<h3>Strings</h3>
+<p>{{ f.strings.ascii_count }} ASCII and {{ f.strings.utf16le_count }} UTF-16LE strings of at least {{ f.strings.min_length }} characters.</p>
+{% if f.strings["items"] %}
+<details><summary>First {{ [f.strings["items"]|length, max_strings]|min }}{{ " (the JSON output has more)" if f.strings["items"]|length > max_strings else "" }}</summary>
+<div class="scroll"><table><thead><tr><th scope="col">Offset</th><th scope="col">Encoding</th><th scope="col">Value</th></tr></thead><tbody>
+{% for s in f.strings["items"][:max_strings] %}
+<tr><td class="num">{{ "%#x"|format(s.offset) }}</td><td>{{ s.encoding }}</td><td class="mono">{{ s.value }}</td></tr>
+{% endfor %}
+</tbody></table></div></details>
+{% endif %}

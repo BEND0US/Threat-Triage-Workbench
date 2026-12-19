@@ -1,0 +1,52 @@
+{% macro finding(f) %}
+<section class="finding">
+<h3><span class="sev {{ f.severity.value }}">{{ f.severity.value }}</span>{{ f.title }}</h3>
+<dl>
+<dt>Why</dt><dd>{{ f.rationale }}</dd>
+{% for e in f.evidence %}<dt>Evidence</dt><dd>{{ e.source }}: <code>{{ e.value }}</code></dd>
+{% endfor %}
+{% if f.limitations %}<dt>Caveat</dt><dd>{{ f.limitations }}</dd>{% endif %}
+
+<dt>Confidence</dt><dd>{{ f.confidence.value }} <span class="dim">({{ f.rule_id }})</span></dd>
+</dl>
+</section>
+{% endmacro %}
+
+{% macro indicator_table(items) %}
+{% if items %}
+<div class="scroll"><table><thead><tr><th scope="col">Type</th><th scope="col">Value</th><th scope="col">Seen in</th></tr></thead><tbody>
+{% for i in items %}
+<tr><td>{{ i.type.value }}</td><td class="mono">{{ i.defanged }}</td><td>{{ i.sources|join(", ") }}</td></tr>
+{% endfor %}
+</tbody></table></div>
+{% else %}<p>None.</p>{% endif %}
+{% endmacro %}
+
+{% macro subject(r) %}
+<dt>Input</dt><dd>{{ r.subject.filename }}</dd>
+{% if r.subject.size is not none %}<dt>Size</dt><dd>{{ r.subject.size }} bytes</dd>{% endif %}
+
+{% if r.subject.hashes %}
+<dt>MD5</dt><dd class="mono">{{ r.subject.hashes.md5 }}</dd>
+<dt>SHA-1</dt><dd class="mono">{{ r.subject.hashes.sha1 }}</dd>
+<dt>SHA-256</dt><dd class="mono">{{ r.subject.hashes.sha256 }}</dd>
+{% endif %}
+<dt>Analyzed</dt><dd>{{ r.analyzed_at.strftime("%Y-%m-%d %H:%M:%S UTC") }}</dd>
+<dt>Analysis ID</dt><dd class="mono">{{ r.analysis_id }}</dd>
+<dt>Tool version</dt><dd>{{ r.tool_version }}</dd>
+{% endmacro %}
+
+{% macro incomplete(r) %}
+{% if not r.complete %}
+<div class="warn"><strong>Incomplete analysis: {{ r.subject.filename }}</strong><ul>{% for w in r.warnings %}<li>{{ w }}</li>{% endfor %}</ul></div>
+{% endif %}
+{% endmacro %}
+
+{% macro severity_counts(counts) %}
+<ul class="counts">
+{% for name, n in counts %}<li class="{{ name }}"><b>{{ n }}</b>{{ name }}</li>{% endfor %}
+
+</ul>
+{% endmacro %}
+
+{% macro paragraphs(text) %}{% for line in text.splitlines() %}<p>{{ line }}</p>{% endfor %}{% endmacro %}

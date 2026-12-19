@@ -1,0 +1,46 @@
+{% extends "layout.html.j2" %}
+{% block title %}Triage report: {{ r.subject.filename }}{% endblock %}
+{% block content %}
+{% import "macros.html.j2" as m %}
+<h1>Triage report</h1>
+<p class="dim">{{ r.subject.filename }}</p>
+{% if r.threat_intel and r.threat_intel.mode.value == "sample" %}
+<div class="warn"><strong>Synthetic sample data.</strong> The answers below are invented for demonstration.</div>
+{% endif %}
+
+<h2>Executive Summary</h2>
+<p>{% if r.findings %}{{ r.findings|length }} observation{{ "s" if r.findings|length != 1 else "" }} for analyst review in this {{ r.subject.kind }}.{% else %}No rule matched this {{ r.subject.kind }}. This does not mean it is safe.{% endif %}</p>
+{{ m.severity_counts(counts) }}
+<p>{{ r.disclaimer }}</p>
+{{ m.incomplete(r) }}
+
+<h2>Analysis Information</h2>
+<dl>
+{{ m.subject(r) }}
+<dt>Not performed</dt><dd>{{ not_performed }}</dd>
+</dl>
+
+<h2>Findings</h2>
+{% for f in r.findings %}{{ m.finding(f) }}{% else %}<p>None.</p>{% endfor %}
+
+<h2>Identified Indicators</h2>
+<p class="dim">Observed in the sample and shown defanged. Being listed does not imply malice.</p>
+{{ m.indicator_table(r.indicators) }}
+
+{% if r.file %}
+<h2>File Analysis Findings</h2>
+{% include "file.html.j2" %}
+<h2>Detection Findings (YARA)</h2>
+{% include "yara.html.j2" %}
+{% endif %}
+{% if r.threat_intel %}
+<h2>Threat Intelligence Results</h2>
+{% include "intel.html.j2" %}
+<h2>Source References</h2>
+<ul>{% for text in references %}<li>{{ text }}</li>{% endfor %}</ul>
+{% endif %}
+{% if r.email %}
+<h2>Email Analysis Findings</h2>
+{% include "email.html.j2" %}
+{% endif %}
+{% endblock %}

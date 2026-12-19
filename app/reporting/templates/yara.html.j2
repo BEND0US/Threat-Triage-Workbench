@@ -1,0 +1,27 @@
+{% set f = r.file %}
+{% if not f.yara %}
+<p>No YARA rules were supplied.</p>
+{% else %}
+<p>{{ f.yara.matches|length }} rule match(es) from {{ f.yara.rule_files|length }} rule file(s).</p>
+{% for m in f.yara.matches %}
+<section class="finding">
+<h3>{{ m.rule }}</h3>
+<dl>
+<dt>Rule file</dt><dd>{{ m.rule_file }}</dd>
+{% if m.tags %}<dt>Tags</dt><dd>{{ m.tags|join(", ") }}</dd>{% endif %}
+
+{% for k, v in m.meta.items() %}<dt>{{ k }}</dt><dd>{{ v }}</dd>
+{% endfor %}
+<dt>String hits</dt><dd>{{ m.string_match_count }}{{ " (first " ~ m.strings|length ~ " shown)" if m.string_match_count > m.strings|length else "" }}</dd>
+</dl>
+{% if m.strings %}
+<div class="scroll"><table><thead><tr><th scope="col">String</th><th scope="col">Offset</th><th scope="col">Length</th><th scope="col">Data</th></tr></thead><tbody>
+{% for s in m.strings %}
+<tr><td class="mono">{{ s.identifier }}</td><td class="num">{{ "%#x"|format(s.offset) }}</td><td class="num">{{ s.length }}</td><td class="mono">{{ s.preview }}</td></tr>
+{% endfor %}
+</tbody></table></div>
+{% endif %}
+</section>
+{% endfor %}
+<details><summary>Rule files used</summary><ul>{% for x in f.yara.rule_files %}<li>{{ x.name }} <code>{{ x.sha256 }}</code></li>{% endfor %}</ul></details>
+{% endif %}

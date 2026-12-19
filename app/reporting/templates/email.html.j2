@@ -1,0 +1,53 @@
+{% macro people(items) %}{% for a in items %}{{ a.display_name ~ " <" ~ a.address ~ ">" if a.display_name else a.address }}{{ ", " if not loop.last else "" }}{% else %}-{% endfor %}{% endmacro %}
+{% set mail = r.email %}
+<dl>
+<dt>Subject</dt><dd>{{ mail.subject or "-" }}</dd>
+<dt>Date</dt><dd>{{ mail.date or "-" }}</dd>
+<dt>From</dt><dd>{{ people(mail.from_) }}</dd>
+<dt>To</dt><dd>{{ people(mail.to) }}</dd>
+<dt>Cc</dt><dd>{{ people(mail.cc) }}</dd>
+<dt>Reply-To</dt><dd>{{ people(mail.reply_to) }}</dd>
+<dt>Return-Path</dt><dd>{{ people(mail.return_path) }}</dd>
+<dt>Message-ID</dt><dd>{{ mail.message_id or "-" }}</dd>
+</dl>
+<h3>Authentication</h3>
+<p>Source: {{ trust_text[mail.authentication.trust] }}. Results were read from the message, not recomputed.</p>
+{% if mail.authentication.assessments %}
+<div class="scroll"><table><thead><tr><th scope="col">Method</th><th scope="col">Result</th><th scope="col">Domain</th><th scope="col">Aligned</th><th scope="col">Meaning</th></tr></thead><tbody>
+{% for a in mail.authentication.assessments %}
+<tr><td>{{ a.method|upper }}</td><td>{{ a.result }}</td><td>{{ a.domain or "-" }}</td><td>{{ "-" if a.aligned_with_from is none else ("yes" if a.aligned_with_from else "no") }}</td><td>{{ a.interpretation }}</td></tr>
+{% endfor %}
+</tbody></table></div>
+{% endif %}
+<h3>Received chain, oldest first</h3>
+{% if mail.received %}
+<p class="dim">Hops before your own mail servers are claims by the sender.</p>
+<div class="scroll"><table><thead><tr><th scope="col">#</th><th scope="col">From</th><th scope="col">IP</th><th scope="col">By</th><th scope="col">Time (UTC)</th><th scope="col">Delay</th></tr></thead><tbody>
+{% for h in mail.received %}
+<tr><td class="num">{{ h.index }}</td><td>{{ h.from_host or "-" }}</td><td>{{ h.ips|join(", ") or "-" }}</td><td>{{ h.by_host or "-" }}</td><td class="num">{{ h.timestamp.strftime("%Y-%m-%d %H:%M:%S") if h.timestamp else "-" }}</td><td class="num">{{ "-" if h.delay_seconds is none else "%.0fs"|format(h.delay_seconds) }}</td></tr>
+{% endfor %}
+</tbody></table></div>
+{% else %}<p>None.</p>{% endif %}
+
+<h3>URLs ({{ mail.urls|length }})</h3>
+{% if mail.urls %}
+<div class="scroll"><table><thead><tr><th scope="col">Part</th><th scope="col">Found in</th><th scope="col">URL</th><th scope="col">Link text</th></tr></thead><tbody>
+{% for u in mail.urls %}
+<tr><td class="num">{{ u.part }}</td><td>{{ u.context }}</td><td class="mono">{{ u.defanged }}</td><td>{{ u.link_text or "-" }}</td></tr>
+{% endfor %}
+</tbody></table></div>
+{% endif %}
+<h3>Attachments ({{ mail.attachments|length }})</h3>
+{% for a in mail.attachments %}
+<dl>
+<dt>Name</dt><dd>{{ a.filename or "(unnamed)" }}</dd>
+<dt>Declared type</dt><dd>{{ a.declared_type }}, {{ a.size }} bytes, part {{ a.part }}</dd>
+{% if a.hashes %}
+<dt>MD5</dt><dd class="mono">{{ a.hashes.md5 }}</dd>
+<dt>SHA-1</dt><dd class="mono">{{ a.hashes.sha1 }}</dd>
+<dt>SHA-256</dt><dd class="mono">{{ a.hashes.sha256 }}</dd>
+{% endif %}
+{% if a.note %}<dt>Note</dt><dd>{{ a.note }}</dd>{% endif %}
+
+</dl>
+{% endfor %}

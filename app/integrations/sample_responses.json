@@ -1,0 +1,117 @@
+{
+ "www.virustotal.com/api/v3/ip_addresses/198.51.100.23": {
+  "data": {
+   "id": "198.51.100.23",
+   "type": "x",
+   "attributes": {
+    "last_analysis_stats": {
+     "malicious": 6,
+     "suspicious": 1,
+     "harmless": 50,
+     "undetected": 30,
+     "timeout": 0
+    },
+    "last_analysis_date": 1791190800,
+    "reputation": -3
+   }
+  }
+ },
+ "www.virustotal.com/api/v3/domains/collector.test": {
+  "data": {
+   "id": "collector.test",
+   "type": "x",
+   "attributes": {
+    "last_analysis_stats": {
+     "malicious": 2,
+     "suspicious": 0,
+     "harmless": 60,
+     "undetected": 30,
+     "timeout": 0
+    },
+    "last_analysis_date": 1791190800,
+    "reputation": -3
+   }
+  }
+ },
+ "www.virustotal.com/api/v3/urls/aHR0cDovL2Rvd25sb2FkLmNvbGxlY3Rvci50ZXN0L3N0YWdl": {
+  "data": {
+   "id": "0000000000000000000000000000000000000000000000000000000000000001",
+   "type": "x",
+   "attributes": {
+    "last_analysis_stats": {
+     "malicious": 9,
+     "suspicious": 1,
+     "harmless": 55,
+     "undetected": 25,
+     "timeout": 0
+    },
+    "last_analysis_date": 1791190800,
+    "reputation": -3
+   }
+  }
+ },
+ "www.virustotal.com/api/v3/files/a751d68f58456481b6e8b9389324d182232fe2dfea2ceb0042b22948f0f6bb34": {
+  "data": {
+   "id": "a751d68f58456481b6e8b9389324d182232fe2dfea2ceb0042b22948f0f6bb34",
+   "type": "x",
+   "attributes": {
+    "last_analysis_stats": {
+     "malicious": 0,
+     "suspicious": 0,
+     "harmless": 0,
+     "undetected": 70,
+     "timeout": 0
+    },
+    "last_analysis_date": 1791190800,
+    "reputation": -3,
+    "meaningful_name": "invoice.pdf.exe"
+   }
+  }
+ },
+ "otx.alienvault.com/api/v1/indicators/IPv4/198.51.100.23/general": {
+  "pulse_info": {
+   "count": 2,
+   "pulses": [
+    {
+     "name": "Synthetic pulse A",
+     "modified": "2026-10-05T10:00:00.000000"
+    },
+    {
+     "name": "Synthetic pulse B",
+     "modified": "2026-10-05T10:00:00.000000"
+    }
+   ]
+  },
+  "validation": []
+ },
+ "otx.alienvault.com/api/v1/indicators/domain/collector.test/general": {
+  "pulse_info": {
+   "count": 1,
+   "pulses": [
+    {
+     "name": "Synthetic pulse A",
+     "modified": "2026-10-05T10:00:00.000000"
+    }
+   ]
+  },
+  "validation": []
+ },
+ "api.abuseipdb.com/api/v2/check?ipAddress=198.51.100.23&maxAgeInDays=30": {
+  "data": {
+   "ipAddress": "198.51.100.23",
+   "isPublic": true,
+   "ipVersion": 4,
+   "isWhitelisted": false,
+   "abuseConfidenceScore": 64,
+   "countryCode": null,
+   "usageType": "Data Center/Web Hosting/Transit",
+   "isp": "Synthetic Hosting",
+   "domain": null,
+   "hostnames": [],
+   "isTor": false,
+   "totalReports": 18,
+   "numDistinctUsers": 7,
+   "lastReportedAt": "2026-10-04T22:10:00+00:00"
+  }
+ }
+}
