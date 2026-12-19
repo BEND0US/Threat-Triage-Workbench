@@ -1,63 +1,67 @@
 # Threat Triage Workbench
 
-Şüpheli e-postaları, dosyaları ve tehdit göstergelerini komut satırından ön incelemeye alan bir Blue Team aracı. Bulguları gerekçesiyle açıklar, MITRE ATT&CK ile eşleştirir ve tek bir vaka raporunda birleştirir.
+**English** | [Türkçe](README.tr.md)
 
-![Vaka özeti](docs/images/terminal.svg)
+A command line tool for blue teams that triages suspicious emails, files and threat indicators. It explains every finding, maps findings to MITRE ATT&CK and combines them in a single case report.
 
-**Kimler için:** SOC analistleri, olay müdahale ekipleri, zararlı yazılım ve tehdit istihbaratı analistleri, tespit mühendisleri.
+![Case overview](docs/images/terminal.svg)
 
-**Durum:** 1.0.0rc1. Tüm modüller çalışır. VirusTotal ve AbuseIPDB entegrasyonları geçerli bir API anahtarıyla henüz denenmemiştir.
+**Who it is for:** SOC analysts, incident responders, malware and threat intelligence analysts, detection engineers.
 
-## İçindekiler
+**Status:** 1.0.0rc1. All modules work. The VirusTotal and AbuseIPDB integrations have not yet been tried with a valid API key.
 
-- [Ne yapar, ne yapmaz](#ne-yapar-ne-yapmaz)
-- [Kurulum](#kurulum)
-- [Hızlı başlangıç](#hızlı-başlangıç)
-- [Kullanım](#kullanım): [e-posta](#şüpheli-bir-e-postayı-incelemek) · [dosya](#şüpheli-bir-dosyayı-incelemek) · [IP, alan adı, URL, hash](#bir-göstergeyi-sorgulamak) · [vaka raporu](#hepsini-bir-vakada-birleştirmek)
-- [Sonuçları okumak](#sonuçları-okumak)
-- [Çıktı biçimleri](#çıktı-biçimleri)
-- [Yapılandırma](#yapılandırma)
+> The command line and reports are in English. The detailed documents under `docs/` are currently in Turkish.
+
+## Contents
+
+- [What it does and does not do](#what-it-does-and-does-not-do)
+- [Installation](#installation)
+- [Quick start](#quick-start)
+- [Usage](#usage): [email](#examine-a-suspicious-email) · [file](#examine-a-suspicious-file) · [IP, domain, URL, hash](#look-up-an-indicator) · [case report](#combine-everything-in-a-case)
+- [Reading the results](#reading-the-results)
+- [Output formats](#output-formats)
+- [Configuration](#configuration)
 - [Docker](#docker)
-- [Sorun giderme](#sorun-giderme)
-- [Gizlilik ve güvenlik sınırları](#gizlilik-ve-güvenlik-sınırları)
-- [Mimari](#mimari)
-- [Geliştirme](#geliştirme)
+- [Troubleshooting](#troubleshooting)
+- [Privacy and security limits](#privacy-and-security-limits)
+- [Architecture](#architecture)
+- [Development](#development)
 
-## Ne yapar, ne yapmaz
+## What it does and does not do
 
-| Çözdüğü problem | Nasıl |
+| Problem | How it helps |
 |---|---|
-| Ön inceleme birçok araca dağılıyor | Başlık, link, ek, dosya, YARA ve itibar sonuçları tek kayıtta toplanır |
-| Skorlar neden verildiğini söylemiyor | Her bulguda gerekçe, kanıt, güven düzeyi ve sınırlama yazar |
-| Örneğe yanlışlıkla dokunuluyor | Link açılmaz, ek çalıştırılmaz, adresler `hxxps://site[.]com` biçiminde gösterilir |
-| Kurum verisi dışarı sızıyor | E-posta ve dosya analizi tamamen yereldir |
+| Triage is spread over many tools | Headers, links, attachments, files, YARA and reputation results go into one record |
+| Scores do not say why | Every finding states its reason, evidence, confidence and limitations |
+| Samples get touched by accident | Links are not opened, attachments are not run, addresses are shown as `hxxps://site[.]com` |
+| Company data leaks out | Email and file analysis is entirely local |
 
-Araç **"zararlı" veya "temiz" kararı vermez.** Analistin kararını hızlandıracak bulguları ve bir inceleme önceliği sunar. Dosya çalıştırmaz, sandbox içermez ve hedeflere istek göndermez.
+The tool **does not decide whether something is malicious or clean.** It offers findings and a review priority that help an analyst decide faster. It does not run files, contains no sandbox and sends no requests to targets.
 
-## Kurulum
+## Installation
 
-Python **3.11, 3.12 veya 3.13** gerekir. macOS ve Linux'ta test edilmiştir; Windows denenmemiştir.
+You need Python **3.11, 3.12 or 3.13**. Tested on macOS and Linux; Windows is untested.
 
 ```bash
-cd threat-triage-workbench      # projeyi indirdiğiniz dizin
-python3 --version               # 3.11 - 3.13 olmalı
+cd threat-triage-workbench      # the folder you downloaded the project to
+python3 --version               # must be 3.11 - 3.13
 python3 -m venv .venv
 source .venv/bin/activate
 pip install .
 ttw --version
 ```
 
-Yeni bir terminal açtığınızda `source .venv/bin/activate` komutunu yeniden çalıştırın. Python kurmak istemiyorsanız [Docker](#docker) kullanabilirsiniz.
+Run `source .venv/bin/activate` again in every new terminal. If you do not want to install Python, use [Docker](#docker).
 
-## Hızlı başlangıç
+## Quick start
 
-Depodaki zararsız, sentetik örnekle başlayın:
+Begin with the harmless, synthetic sample in this repository:
 
 ```bash
 ttw email analyze examples/emails/suspicious_invoice.eml
 ```
 
-Çıktıdan bir bölüm:
+Part of the output:
 
 ```
 [HIGH] Link text shows a different domain than its target (1)  EML-URL-001, confidence medium
@@ -66,171 +70,171 @@ ttw email analyze examples/emails/suspicious_invoice.eml
   Caveat    Click-tracking and link-protection services rewrite links in the same way.
 ```
 
-Karşılaştırmak için hiçbir kurala takılmayan örneği deneyin: `ttw email analyze examples/emails/ordinary_message.eml`
+For comparison, try the sample that matches no rule: `ttw email analyze examples/emails/ordinary_message.eml`
 
-## Kullanım
+## Usage
 
-Her komutun seçenekleri için sonuna `--help` ekleyin.
+Add `--help` to any command to see its options.
 
-### Şüpheli bir e-postayı incelemek
+### Examine a suspicious email
 
-1. Mesajı posta programınızdan **`.eml`** olarak kaydedin. Gmail'de "Orijinali indir", Apple Mail'de "Farklı Kaydet" ve "Ham Mesaj Kaynağı" seçenekleri kullanılır. Mesajı iletmeyin; iletmek özgün başlıkları kaybettirir. Outlook'un `.msg` biçimi desteklenmez.
-2. Analiz edin:
+1. Save the message from your mail program as **`.eml`**. In Gmail use "Download original"; in Apple Mail use "Save As" with "Raw Message Source". Do not forward the message, because forwarding loses the original headers. Outlook's `.msg` format is not supported.
+2. Analyse it:
 
 ```bash
 ttw email analyze mail.eml
 ```
 
-3. Kendi posta sunucunuzun adını biliyorsanız ekleyin:
+3. If you know the name of your own mail server, add it:
 
 ```bash
-ttw email analyze mail.eml --trusted-authserv-id mx.sirketiniz.com
+ttw email analyze mail.eml --trusted-authserv-id mx.yourcompany.com
 ```
 
-SPF, DKIM ve DMARC sonuçları mesajdaki `Authentication-Results` başlığından okunur. Bu başlığı gönderen de ekleyebileceği için, sunucu adını vermezseniz sonuçlar "UNVERIFIED" görünür. Doğru ad, size ulaşan normal bir e-postada `Authentication-Results:` ifadesinden hemen sonra yazar.
+SPF, DKIM and DMARC results are read from the `Authentication-Results` header in the message. A sender can add that header too, so without your server's name the results are shown as "UNVERIFIED". You find the right name directly after `Authentication-Results:` in an ordinary email you received.
 
-Kural listesi: [docs/EMAIL_ANALYZER.md](docs/EMAIL_ANALYZER.md)
+Rule list: [docs/EMAIL_ANALYZER.md](docs/EMAIL_ANALYZER.md)
 
-### Şüpheli bir dosyayı incelemek
+### Examine a suspicious file
 
 ```bash
-ttw file analyze ornek.exe
-ttw file analyze ornek.exe --yara kurallarim/
+ttw file analyze sample.exe
+ttw file analyze sample.exe --yara my-rules/
 ```
 
-Dosyanın gerçek türü, hash'leri, entropisi, içindeki metinler ve Windows programlarında PE bilgileri çıkarılır. YARA kuralları otomatik yüklenmez; `--yara` ile bir dosya veya dizin verirsiniz. Hazır örnekle denemek için:
+This reports the real file type, hashes, entropy, embedded strings and, for Windows programs, PE details. No YARA rules are loaded automatically; pass a file or folder with `--yara`. To try it with the included sample:
 
 ```bash
 ttw file analyze examples/files/report.pdf --yara rules/examples
 ```
 
-Kural listesi: [docs/FILE_ANALYZER.md](docs/FILE_ANALYZER.md) · YARA kullanımı: [rules/README.md](rules/README.md)
+Rule list: [docs/FILE_ANALYZER.md](docs/FILE_ANALYZER.md) · Using YARA: [rules/README.md](rules/README.md)
 
-### Bir göstergeyi sorgulamak
+### Look up an indicator
 
-IP, alan adı, URL ve dosya hash'i desteklenir. Önce anahtarsız, uydurma verilerle deneyin:
+IP addresses, domains, URLs and file hashes are supported. Try it first without a key, using invented data:
 
 ```bash
 ttw ioc lookup 198.51.100.23 'collector[.]test' --sample-data
 ```
 
-Gerçek sorgu için [API anahtarı](#api-anahtarları) tanımlayın:
+For real lookups, set an [API key](#api-keys):
 
 ```bash
-ttw ioc lookup 'hxxps://supheli[.]example/giris'
-ttw ioc lookup 203.0.113.45 --source abuseipdb     # tek servis
-ttw ioc lookup 203.0.113.45 --offline              # yalnızca önceki sonuçlar, istek gönderilmez
-ttw ioc clear-cache                                # sorgu geçmişini siler
+ttw ioc lookup 'hxxps://suspicious[.]example/login'
+ttw ioc lookup 203.0.113.45 --source abuseipdb     # one service only
+ttw ioc lookup 203.0.113.45 --offline              # earlier answers only, sends nothing
+ttw ioc clear-cache                                # deletes the lookup history
 ```
 
-`[.]` veya `?` içeren değerleri tırnak içinde yazın; aksi hâlde kabuk onları yorumlar.
+Put values that contain `[.]` or `?` in quotes, otherwise the shell interprets them.
 
-> **Yazdığınız gösterge servislere gönderilir.** İç ağ adresleri ve parola içeren URL'ler reddedilir; sorgu dizeli URL'ler `--allow-url-query` ister. Ayrıntılar: [docs/IOC_INTELLIGENCE.md](docs/IOC_INTELLIGENCE.md)
+> **The indicator you type is sent to the services.** Internal network addresses and URLs with passwords are refused; URLs with a query string need `--allow-url-query`. Details: [docs/IOC_INTELLIGENCE.md](docs/IOC_INTELLIGENCE.md)
 
-### Hepsini bir vakada birleştirmek
+### Combine everything in a case
 
-Analizleri JSON olarak kaydedin, sonra vaka oluşturun. `reports/` dizini git tarafından yok sayılır, böylece gerçek veriler yanlışlıkla depoya girmez:
+Save the analyses as JSON, then create a case. Git ignores the `reports/` folder, so real data does not end up in the repository by mistake:
 
 ```bash
-export TTW_ANALYST="Adınız"
+export TTW_ANALYST="Your Name"
 mkdir -p reports
 
 ttw email analyze examples/emails/suspicious_invoice.eml --format json --output reports/mail.json
-ttw file analyze examples/files/report.pdf --format json --output reports/dosya.json
+ttw file analyze examples/files/report.pdf --format json --output reports/file.json
 
-ttw case create reports/vaka.json reports/mail.json reports/dosya.json --title "Şüpheli fatura"
-ttw case report reports/vaka.json
+ttw case create reports/case.json reports/mail.json reports/file.json --title "Suspicious invoice"
+ttw case report reports/case.json
 ```
 
-Araç ATT&CK tekniklerini **tahmin** (`PREDICTED`) olarak önerir. Her birini `M1`, `M2` gibi kimliğiyle siz karara bağlarsınız:
+The tool suggests ATT&CK techniques as **predictions** (`PREDICTED`). You decide on each one by its ID, such as `M1` or `M2`:
 
 ```bash
-ttw case review reports/vaka.json M2 --status confirmed --note "Link hedefi proxy loguyla doğrulandı"
-ttw case review reports/vaka.json M1 --status rejected --note "Bilinen bir yönlendirme sorunu"
+ttw case review reports/case.json M2 --status confirmed --note "Link target confirmed in the proxy log"
+ttw case review reports/case.json M1 --status rejected --note "Known forwarding problem"
 ttw attack search "spearphishing"
-ttw case map reports/vaka.json T1204.002 --observation "Kullanıcı eki açtı" --rationale "EDR kaydı"
+ttw case map reports/case.json T1204.002 --observation "User opened the attachment" --rationale "EDR record"
 ```
 
-Not, öneri ve kendi risk değerlendirmenizi ekleyip raporu alın:
+Add notes, recommendations and your own risk level, then write the report:
 
 ```bash
-ttw case note reports/vaka.json "Aynı gönderenden üç mesaj daha bulundu."
-ttw case recommend reports/vaka.json "Gönderen alan adını ağ geçidinde engelleyin."
-ttw case risk reports/vaka.json moderate --reason "Ek açılmadan silindi"
-ttw case report reports/vaka.json --format html --output reports/rapor.html
+ttw case note reports/case.json "Found three more messages from the same sender."
+ttw case recommend reports/case.json "Block the sender domain at the gateway."
+ttw case risk reports/case.json moderate --reason "Deleted before the attachment was opened"
+ttw case report reports/case.json --format html --output reports/report.html
 ```
 
-Sonradan analiz eklemek için `ttw case add reports/vaka.json reports/yeni.json` kullanın. Ayrıntılar ve risk hesabı: [docs/CASES_AND_ATTACK.md](docs/CASES_AND_ATTACK.md)
+To add an analysis later, use `ttw case add reports/case.json reports/new.json`. Details and risk calculation: [docs/CASES_AND_ATTACK.md](docs/CASES_AND_ATTACK.md)
 
-## Sonuçları okumak
+## Reading the results
 
-Her bulguda iki ayrı ölçü vardır:
+Every finding has two separate measures:
 
-- **Önem** (`HIGH`, `MEDIUM`, `LOW`, `INFO`): Gözlem doğruysa ne kadar dikkat gerektirir?
-- **Güven** (`confidence`): Kanıt bu endişeyi ne kadar destekler?
+- **Severity** (`HIGH`, `MEDIUM`, `LOW`, `INFO`): how much attention does this deserve if the observation holds?
+- **Confidence**: how strongly does the evidence support the concern?
 
-| Gördüğünüz | Anlamı |
+| You see | Meaning |
 |---|---|
-| `Why` / `Evidence` / `Caveat` | Neden önemli / neye dayanıyor / hangi masum durumda da görülür |
-| `EML-…`, `FIL-…`, `INT-…` | Kural kimliği; `docs/` altındaki listelerde açıklanır |
-| `No rule matched` | Kural eşleşmedi. Örneğin **güvenli olduğu anlamına gelmez** |
-| `INCOMPLETE ANALYSIS` | Bir bölüm incelenemedi; altındaki uyarılara bakın |
-| `not_found` | Servisin kaydı yok. Temiz demek değildir |
-| `PREDICTED` / `CONFIRMED` | Aracın tahmini / analistin onayı |
-| `Computed review priority` | İnceleme sırası önerisi. Eşikler gerçek vakalarla ayarlanmamıştır |
+| `Why` / `Evidence` / `Caveat` | Why it matters / what it is based on / when it also occurs harmlessly |
+| `EML-…`, `FIL-…`, `INT-…` | Rule ID, explained in the lists under `docs/` |
+| `No rule matched` | No rule applied. This **does not mean the sample is safe** |
+| `INCOMPLETE ANALYSIS` | Something could not be examined; see the warnings below it |
+| `not_found` | The service has no record. This does not mean clean |
+| `PREDICTED` / `CONFIRMED` | The tool's guess / an analyst's approval |
+| `Computed review priority` | Suggested order of work. The thresholds are not calibrated on real cases |
 
-## Çıktı biçimleri
+## Output formats
 
-| Seçenek | Ne için |
+| Option | Use |
 |---|---|
-| `--format text` (varsayılan) | Terminalde okumak |
-| `--format html` | Tek dosyalık rapor; script, link ve dış kaynak içermez |
-| `--format markdown` | Ticket ve wiki |
-| `--format json` | Vakaya eklemek ve otomasyon |
+| `--format text` (default) | Reading in the terminal |
+| `--format html` | Single-file report without scripts, links or external resources |
+| `--format markdown` | Tickets and wikis |
+| `--format json` | Adding to a case, and automation |
 
-`--output dosya` ile kaydedilir; var olan dosyayı değiştirmek için `--force` gerekir.
+`--output file` saves the result; replacing an existing file needs `--force`.
 
-Sentetik verilerle üretilmiş örnekler: [Markdown](examples/reports/case.md) · [HTML](examples/reports/case.html) (indirip tarayıcıda açın)
+Examples made from synthetic data: [Markdown](examples/reports/case.md) · [HTML](examples/reports/case.html) (download and open in a browser)
 
-![HTML raporu](docs/images/report.png)
+![HTML report](docs/images/report.png)
 
-**Çıkış kodları:** `0` tamamlandı (bulgu olsa da) · `2` yanlış kullanım · `3` girdi, kural veya çıktı sorunu · `4` sınır aşıldı veya analiz başarısız. Betiklerde bulguları çıkış koduyla değil JSON'daki `findings` alanıyla kontrol edin.
+**Exit codes:** `0` finished (even with findings) · `2` wrong usage · `3` problem with input, rules or output · `4` limit exceeded or analysis failed. In scripts, check the `findings` field in the JSON rather than the exit code.
 
-## Yapılandırma
+## Configuration
 
-### API anahtarları
+### API keys
 
-Yalnızca `ttw ioc lookup` için gerekir ve biri yeterlidir. Geçici olarak, komut geçmişine yazmadan tanımlamak için:
+Only `ttw ioc lookup` needs keys, and one is enough. To set a key for the current terminal without writing it to your command history:
 
 ```bash
 read -rs TTW_VIRUSTOTAL_API_KEY && export TTW_VIRUSTOTAL_API_KEY
 ```
 
-Kalıcı kullanım için [.env.example](.env.example) dosyasını `.env` adıyla kopyalayıp doldurun, sonra `set -a; source .env; set +a` çalıştırın. Araç `.env` dosyasını kendisi okumaz.
+For permanent use, copy [.env.example](.env.example) to `.env`, fill it in and run `set -a; source .env; set +a`. The tool does not read `.env` itself.
 
-| Servis | Değişken | Göstergeler |
+| Service | Variable | Indicators |
 |---|---|---|
-| VirusTotal | `TTW_VIRUSTOTAL_API_KEY` | IP, alan adı, URL, hash |
-| AlienVault OTX | `TTW_OTX_API_KEY` | IP, alan adı, URL, hash |
+| VirusTotal | `TTW_VIRUSTOTAL_API_KEY` | IP, domain, URL, hash |
+| AlienVault OTX | `TTW_OTX_API_KEY` | IP, domain, URL, hash |
 | AbuseIPDB | `TTW_ABUSEIPDB_API_KEY` | IP |
 
-> VirusTotal'ın ücretsiz API'si ticari ürün ve hizmetlerde kullanılamaz. Kurumda kullanmadan önce lisans koşullarını kontrol edin.
+> VirusTotal's free API must not be used in commercial products or services. Check the licence terms before using it at work.
 
-### Sık kullanılan ayarlar
+### Common settings
 
-| Ortam değişkeni | Varsayılan | Açıklama |
+| Environment variable | Default | Description |
 |---|---|---|
-| `TTW_ANALYST` | – | Vaka kararlarına yazılan ad |
-| `TTW_PRIVATE_DOMAINS` | – | Asla sorgulanmayacak alan adları, virgülle ayrılmış |
-| `TTW_TIMEOUT_SECONDS` | 30 | Analiz süresi sınırı |
-| `TTW_MAX_FILE_BYTES` | 104857600 | En büyük dosya (100 MB) |
-| `TTW_MAX_EMAIL_BYTES` | 26214400 | En büyük e-posta (25 MB) |
-| `TTW_CACHE_DIR` | `~/.cache/ttw` | Sorgu cache'i |
+| `TTW_ANALYST` | – | Name recorded with case decisions |
+| `TTW_PRIVATE_DOMAINS` | – | Domains that are never looked up, separated by commas |
+| `TTW_TIMEOUT_SECONDS` | 30 | Time limit for an analysis |
+| `TTW_MAX_FILE_BYTES` | 104857600 | Largest file (100 MB) |
+| `TTW_MAX_EMAIL_BYTES` | 26214400 | Largest email (25 MB) |
+| `TTW_CACHE_DIR` | `~/.cache/ttw` | Lookup cache |
 
 <details>
-<summary>Diğer sınırlar</summary>
+<summary>Other limits</summary>
 
-| Ortam değişkeni | Varsayılan |
+| Environment variable | Default |
 |---|---|
 | `TTW_MAX_MIME_PARTS` | 500 |
 | `TTW_MAX_MIME_DEPTH` | 20 |
@@ -242,7 +246,7 @@ Kalıcı kullanım için [.env.example](.env.example) dosyasını `.env` adıyla
 | `TTW_MAX_YARA_FILE_BYTES` | 10485760 |
 | `TTW_MAX_TEXT_LENGTH` | 8192 |
 
-Kota ve cache ayarları: [docs/IOC_INTELLIGENCE.md](docs/IOC_INTELLIGENCE.md)
+Quota and cache settings: [docs/IOC_INTELLIGENCE.md](docs/IOC_INTELLIGENCE.md)
 
 </details>
 
@@ -254,7 +258,7 @@ docker run --rm --network none --read-only --cap-drop ALL -v "$PWD:/data:ro" ttw
   email analyze examples/emails/suspicious_invoice.eml
 ```
 
-Bulunduğunuz dizin konteynerde salt okunur `/data` olur. Rapor kaydetmek için yazılabilir bir dizin ekleyin:
+The current folder appears read-only as `/data` in the container. To save reports, add a writable folder:
 
 ```bash
 mkdir -p reports
@@ -263,64 +267,64 @@ docker run --rm --network none --read-only --user "$(id -u):$(id -g)" \
   email analyze examples/emails/suspicious_invoice.eml --format html --output /out/mail.html
 ```
 
-Gerçek `ioc lookup` sorguları ağ ister: `--network none` seçeneğini kaldırın, `-e TTW_VIRUSTOTAL_API_KEY -v ttw-cache:/cache` ekleyin.
+Real `ioc lookup` queries need the network: remove `--network none` and add `-e TTW_VIRUSTOTAL_API_KEY -v ttw-cache:/cache`.
 
-## Sorun giderme
+## Troubleshooting
 
-| Mesaj | Çözüm |
+| Message | Solution |
 |---|---|
-| `command not found: ttw` | `source .venv/bin/activate` çalıştırın |
-| `pip install` sırasında `yara-python` hatası | Python 3.14 kullanıyor olabilirsiniz; 3.11 - 3.13 ile yeni bir `.venv` oluşturun |
-| `no email headers found` | Dosya gerçek bir `.eml` değil; mesajı yeniden dışa aktarın |
-| `refusing to follow a symbolic link` | Bağlantının gösterdiği dosyanın kendisini verin |
-| `output file already exists` | Başka bir ad seçin veya `--force` ekleyin |
-| `analysis exceeded the 30 second limit` | `TTW_TIMEOUT_SECONDS=120 ttw …` deneyin |
-| `undefined identifier` (YARA) | Kural, aracın tanımlamadığı bir harici değişken istiyor; bkz. [rules/README.md](rules/README.md) |
-| `no API key configured` | Anahtar tanımlayın veya `--sample-data` kullanın |
-| `API key was rejected` | Anahtarı kontrol edin. OTX yanlış anahtarda hata vermeyebilir |
+| `command not found: ttw` | Run `source .venv/bin/activate` |
+| `yara-python` error during `pip install` | You may be using Python 3.14; create a new `.venv` with 3.11 - 3.13 |
+| `no email headers found` | The file is not a real `.eml`; export the message again |
+| `refusing to follow a symbolic link` | Pass the file the link points to |
+| `output file already exists` | Choose another name or add `--force` |
+| `analysis exceeded the 30 second limit` | Try `TTW_TIMEOUT_SECONDS=120 ttw …` |
+| `undefined identifier` (YARA) | The rule needs an external variable the tool does not define; see [rules/README.md](rules/README.md) |
+| `no API key configured` | Set a key or use `--sample-data` |
+| `API key was rejected` | Check the key. OTX may not report a wrong key |
 
-## Gizlilik ve güvenlik sınırları
+## Privacy and security limits
 
-- **Sandbox değildir.** Örnek ayrı bir süreçte incelenir, ancak bu süreç sizin kullanıcı yetkilerinizle çalışır. Bilinmeyen örnekleri izole bir makinede veya yukarıdaki Docker komutuyla inceleyin.
-- **Raporlar hassastır.** JSON, HTML ve vaka dosyaları alıcı adresleri ve mesajdan alınan metinler içerir. JSON'daki URL'ler ayrıca tıklanabilir hâldedir. Dosyalar yalnızca sizin okuyabileceğiniz izinle yazılır; paylaşmadan önce gözden geçirin.
-- **Dışarı yalnızca `ttw ioc lookup` veri gönderir,** o da komuta yazdığınız göstergelerle sınırlıdır. API anahtarları log, rapor ve cache'e yazılmaz.
-- **Vaka dosyası delil kaydı değildir.** İmzalanmaz ve analist adı doğrulanmaz.
-- **Tespit başarısı ölçülmemiştir.** Araç bugüne kadar sentetik örneklerle test edilmiştir.
+- **It is not a sandbox.** Samples are examined in a separate process, but that process runs with your user's permissions. Examine unknown samples on an isolated machine or with the Docker command above.
+- **Reports are sensitive.** JSON, HTML, Markdown and case files contain recipient addresses and text taken from the message. URLs in the JSON are also clickable. Files are written so that only you can read them; review them before sharing.
+- **Only `ttw ioc lookup` sends data out,** limited to the indicators you type. API keys are not written to logs, reports or the cache.
+- **A case file is not an evidence record.** It is not signed, and analyst names are not verified.
+- **Detection quality has not been measured.** So far the tool has been tested with synthetic samples.
 
-## Mimari
+## Architecture
 
 ```
-email / file / ioc  ──►  AnalysisRecord  ──►  metin, JSON, HTML, Markdown
+email / file / ioc  ──►  AnalysisRecord  ──►  text, JSON, HTML, Markdown
                                │
-                               ▼  bir veya daha fazla kayıt
-                  Case: ATT&CK eşleştirme, analist kararları, risk  ──►  vaka raporu
+                               ▼  one or more records
+                  Case: ATT&CK mapping, analyst decisions, risk  ──►  case report
 ```
 
-| Dizin | İçerik |
+| Folder | Contents |
 |---|---|
-| `app/analyzers/` | Analizler, kurallar, ATT&CK eşleştirme, risk hesabı |
-| `app/models/` | Tüm modüllerin paylaştığı veri modeli |
-| `app/core/` | Sınırlar, güvenli dosya okuma, süreç izolasyonu, metin temizleme |
-| `app/integrations/` | API istemcileri ve ATT&CK verisi |
-| `app/reporting/` | Rapor biçimleri |
-| `app/storage/` | SQLite cache ve vaka dosyası |
-| `app/cli/` | Komutlar |
+| `app/analyzers/` | Analyses, rules, ATT&CK mapping, risk calculation |
+| `app/models/` | Data model shared by all modules |
+| `app/core/` | Limits, safe file reading, process isolation, text cleaning |
+| `app/integrations/` | API clients and ATT&CK data |
+| `app/reporting/` | Report formats |
+| `app/storage/` | SQLite cache and case files |
+| `app/cli/` | Commands |
 
-Kuralları incelemek veya değiştirmek için iyi bir başlangıç noktası: [app/analyzers/email/rules.py](app/analyzers/email/rules.py)
+A good place to start reading or changing rules: [app/analyzers/email/rules.py](app/analyzers/email/rules.py)
 
-## Geliştirme
+## Development
 
 ```bash
 pip install -e '.[dev]'
-sh scripts/check.sh               # lint, biçim, tip denetimi ve testler
-sh scripts/docker_check.sh        # Docker imajını derler ve dener
-python -m scripts.make_examples  # örnek raporları yeniler
+sh scripts/check.sh               # lint, formatting, type checks and tests
+sh scripts/docker_check.sh        # builds and tries the Docker image
+python -m scripts.make_examples  # regenerates the example reports
 ```
 
-Uzun fuzz testi için `TTW_FUZZ_EXAMPLES=5000 pytest tests/unit/test_fuzz.py`, bilinen açıklar için `pip install pip-audit && pip-audit -r requirements.lock --require-hashes --disable-pip` çalıştırın. Depoya gerçek örnek, rapor veya anahtar eklemeyin.
+For a long fuzz run use `TTW_FUZZ_EXAMPLES=5000 pytest tests/unit/test_fuzz.py`; for known vulnerabilities use `pip install pip-audit && pip-audit -r requirements.lock --require-hashes --disable-pip`. Do not add real samples, reports or keys to the repository.
 
-**Roadmap:** [docs/PLAN.md](docs/PLAN.md) · **Değişiklikler:** [CHANGELOG.md](CHANGELOG.md)
+**Roadmap:** [docs/PLAN.md](docs/PLAN.md) · **Changes:** [CHANGELOG.md](CHANGELOG.md)
 
-## Lisans
+## License
 
-[MIT](LICENSE). MITRE ATT&CK verisi: © 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation. ([tam metin](app/integrations/attack_license.txt))
+[MIT](LICENSE). MITRE ATT&CK data: © 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation. ([full text](app/integrations/attack_license.txt))
